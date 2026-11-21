@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { Check, Moon, Sun } from 'lucide-react';
 import { SKILL_FILES, buildCombinedSkillMarkdown } from './data/skillFiles';
 import { createZipBlob, triggerFileDownload } from './utils/zipBuilder';
@@ -30,6 +30,8 @@ export default function App() {
   });
   const [combinedCopied, setCombinedCopied] = useState<boolean>(false);
   const [toastMessage, setToastMessage] = useState<string | null>(null);
+  const toastTimerRef = useRef<number | null>(null);
+  const copiedTimerRef = useRef<number | null>(null);
 
   useEffect(() => {
     const root = document.documentElement;
@@ -45,10 +47,18 @@ export default function App() {
     }
   }, [darkMode]);
 
+  useEffect(() => {
+    return () => {
+      if (toastTimerRef.current) window.clearTimeout(toastTimerRef.current);
+      if (copiedTimerRef.current) window.clearTimeout(copiedTimerRef.current);
+    };
+  }, []);
+
   const showToast = (msg: string) => {
     setToastMessage(msg);
-    setTimeout(() => {
-      setToastMessage((curr) => (curr === msg ? null : curr));
+    if (toastTimerRef.current) window.clearTimeout(toastTimerRef.current);
+    toastTimerRef.current = window.setTimeout(() => {
+      setToastMessage(null);
     }, 2400);
   };
 
@@ -57,7 +67,8 @@ export default function App() {
     await copyToClipboard(combined);
     setCombinedCopied(true);
     showToast('已复制完整合并版 Skill（可直接粘贴到任意 AI）');
-    setTimeout(() => setCombinedCopied(false), 2000);
+    if (copiedTimerRef.current) window.clearTimeout(copiedTimerRef.current);
+    copiedTimerRef.current = window.setTimeout(() => setCombinedCopied(false), 2000);
   };
 
   const handleDownloadZip = () => {
@@ -141,13 +152,17 @@ export default function App() {
         {/* Workspace Utility Row (Theme Toggle + Mobile Nav) */}
         <div className="mb-6 flex flex-wrap items-center justify-between gap-3">
           {/* Mobile Navigation Segmented Bar */}
-          <div className="flex md:hidden overflow-x-auto rounded-[10px] bg-black/[0.05] dark:bg-white/[0.08] p-0.5 max-w-full">
+          <nav
+            aria-label="移动端主导航"
+            className="flex md:hidden overflow-x-auto rounded-[10px] bg-black/[0.05] dark:bg-white/[0.08] p-0.5 max-w-full"
+          >
             {NAV_ITEMS.map((item) => {
               const active = activeTab === item.key;
               return (
                 <button
                   key={item.key}
                   type="button"
+                  aria-current={active ? 'page' : undefined}
                   onClick={() => navigateTo(item.key)}
                   className={`rounded-[8px] px-3 py-1.5 text-[12.5px] font-medium transition whitespace-nowrap shrink-0 ${
                     active
@@ -159,7 +174,7 @@ export default function App() {
                 </button>
               );
             })}
-          </div>
+          </nav>
 
           <div className="hidden md:flex items-center gap-2 text-[12.5px] text-black/48 dark:text-white/48">
             <span>Skill 名称：</span>
