@@ -1,0 +1,136 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 680" width="1280" height="680" role="img" aria-label="Cupertino Craft 4 Surface Modes blueprint">
+  <defs>
+    <linearGradient id="ambientBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#131B36"/>
+      <stop offset="55%" stop-color="#1D2F63"/>
+      <stop offset="100%" stop-color="#0E1324"/>
+    </linearGradient>
+    <style>
+      .sans { font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Plus Jakarta Sans", "PingFang SC", "Helvetica Neue", Arial, sans-serif; }
+      .mono { font-family: "SF Mono", "JetBrains Mono", ui-monospace, Menlo, monospace; }
+    </style>
+  </defs>
+
+  <rect width="1280" height="680" rx="24" fill="#F5F5F7"/>
+  <rect x="0.5" y="0.5" width="1279" height="679" rx="23.5" fill="none" stroke="#000000" stroke-opacity="0.07"/>
+
+  <text x="48" y="54" class="sans" font-size="22" font-weight="600" letter-spacing="-0.4" fill="#1D1D1F">Four Surface Modes · 四种苹果界面模式路由</text>
+  <text x="48" y="80" class="sans" font-size="14" fill="#1D1D1F" fill-opacity="0.55">融合 Impeccable v4 模式体系与 Apple 四大产品原型——动手前先锁定模式，彻底消除官网与后台风格串味</text>
+
+  <!-- Card 1: SHOWCASE -->
+  <g transform="translate(48, 108)">
+    <rect width="576" height="256" rx="20" fill="#FFFFFF" stroke="#000000" stroke-opacity="0.07"/>
+    <!-- Mini Browser Wireframe -->
+    <rect x="20" y="20" width="300" height="216" rx="12" fill="#F5F5F7" stroke="#000000" stroke-opacity="0.06"/>
+    <!-- 3-zone topbar -->
+    <line x1="20" y1="48" x2="320" y2="48" stroke="#000000" stroke-opacity="0.07"/>
+    <rect x="34" y="31" width="44" height="6" rx="3" fill="#1D1D1F" fill-opacity="0.75"/>
+    <rect x="118" y="32" width="22" height="4" rx="2" fill="#1D1D1F" fill-opacity="0.28"/>
+    <rect x="148" y="32" width="22" height="4" rx="2" fill="#1D1D1F" fill-opacity="0.28"/>
+    <rect x="178" y="32" width="22" height="4" rx="2" fill="#1D1D1F" fill-opacity="0.28"/>
+    <rect x="266" y="27" width="40" height="14" rx="7" fill="#0071E3"/>
+    <!-- Centered Editorial Hero -->
+    <rect x="92" y="76" width="156" height="12" rx="6" fill="#1D1D1F" fill-opacity="0.85"/>
+    <rect x="116" y="96" width="108" height="7" rx="3.5" fill="#1D1D1F" fill-opacity="0.28"/>
+    <rect x="136" y="114" width="68" height="20" rx="10" fill="#0071E3"/>
+    <rect x="52" y="150" width="236" height="68" rx="10" fill="#FFFFFF" stroke="#000000" stroke-opacity="0.06"/>
+    <!-- Text Spec -->
+    <text x="344" y="48" class="mono" font-size="12" font-weight="500" fill="#0071E3">MODE 01 · SHOWCASE</text>
+    <text x="344" y="76" class="sans" font-size="20" font-weight="600" letter-spacing="-0.4" fill="#1D1D1F">展示说服模式</text>
+    <text x="344" y="102" class="sans" font-size="13" fill="#1D1D1F" fill-opacity="0.55">原型：Apple.com 产品发布页</text>
+    <text x="344" y="140" class="sans" font-size="13" fill="#1D1D1F" fill-opacity="0.78">· 首屏留白 ≥ 40%，单屏仅 1 个焦点</text>
+    <text x="344" y="166" class="sans" font-size="13" fill="#1D1D1F" fill-opacity="0.78">· Display 标题收紧 -0.03em 负字距</text>
+    <text x="344" y="192" class="sans" font-size="13" fill="#1D1D1F" fill-opacity="0.78">· 顶栏严格 3 区契约，不堆叠徽章</text>
+    <text x="344" y="218" class="sans" font-size="13" fill="#1D1D1F" fill-opacity="0.78">· 宽幅视觉休憩 ↔ Bento 格交替节奏</text>
+  </g>
+
+  <!-- Card 2: UTILITY -->
+  <g transform="translate(656, 108)">
+    <rect width="576" height="256" rx="20" fill="#FFFFFF" stroke="#000000" stroke-opacity="0.07"/>
+    <!-- Mini Split-View macOS App -->
+    <rect x="20" y="20" width="300" height="216" rx="12" fill="#F5F5F7" stroke="#000000" stroke-opacity="0.06"/>
+    <rect x="20" y="20" width="84" height="216" rx="12" fill="#ECECF0"/>
+    <rect x="92" y="20" width="12" height="216" fill="#ECECF0"/>
+    <line x1="104" y1="20" x2="104" y2="236" stroke="#000000" stroke-opacity="0.08"/>
+    <!-- Traffic dots -->
+    <circle cx="36" cy="36" r="3.5" fill="#FF5F57"/>
+    <circle cx="48" cy="36" r="3.5" fill="#FEBC2E"/>
+    <circle cx="60" cy="36" r="3.5" fill="#28C840"/>
+    <!-- Sidebar items -->
+    <rect x="30" y="56" width="64" height="18" rx="6" fill="#0071E3" fill-opacity="0.14"/>
+    <rect x="38" y="63" width="36" height="4" rx="2" fill="#0071E3"/>
+    <rect x="38" y="86" width="44" height="4" rx="2" fill="#1D1D1F" fill-opacity="0.35"/>
+    <rect x="38" y="106" width="38" height="4" rx="2" fill="#1D1D1F" fill-opacity="0.35"/>
+    <rect x="38" y="126" width="48" height="4" rx="2" fill="#1D1D1F" fill-opacity="0.35"/>
+    <!-- Main Grouped Inset List -->
+    <rect x="120" y="42" width="88" height="9" rx="4.5" fill="#1D1D1F" fill-opacity="0.82"/>
+    <rect x="120" y="66" width="184" height="150" rx="10" fill="#FFFFFF" stroke="#000000" stroke-opacity="0.06"/>
+    <rect x="134" y="84" width="86" height="6" rx="3" fill="#1D1D1F" fill-opacity="0.65"/>
+    <rect x="266" y="84" width="24" height="6" rx="3" fill="#1D1D1F" fill-opacity="0.25"/>
+    <line x1="134" y1="104" x2="304" y2="104" stroke="#000000" stroke-opacity="0.07"/>
+    <rect x="134" y="122" width="102" height="6" rx="3" fill="#1D1D1F" fill-opacity="0.65"/>
+    <rect x="266" y="122" width="24" height="6" rx="3" fill="#1D1D1F" fill-opacity="0.25"/>
+    <line x1="134" y1="142" x2="304" y2="142" stroke="#000000" stroke-opacity="0.07"/>
+    <rect x="134" y="160" width="76" height="6" rx="3" fill="#1D1D1F" fill-opacity="0.65"/>
+    <rect x="266" y="160" width="24" height="6" rx="3" fill="#0071E3"/>
+    <!-- Text Spec -->
+    <text x="344" y="48" class="mono" font-size="12" font-weight="500" fill="#0071E3">MODE 02 · UTILITY</text>
+    <text x="344" y="76" class="sans" font-size="20" font-weight="600" letter-spacing="-0.4" fill="#1D1D1F">效率工具模式</text>
+    <text x="344" y="102" class="sans" font-size="13" fill="#1D1D1F" fill-opacity="0.55">原型：macOS Notes / Finder / 设置</text>
+    <text x="344" y="140" class="sans" font-size="13" fill="#1D1D1F" fill-opacity="0.78">· 240–260px 固定侧栏 Split View</text>
+    <text x="344" y="166" class="sans" font-size="13" fill="#1D1D1F" fill-opacity="0.78">· Grouped Inset List 终结嵌套卡片</text>
+    <text x="344" y="192" class="sans" font-size="13" fill="#1D1D1F" fill-opacity="0.78">· 列表行高 40–44px，左侧缩进发丝线</text>
+    <text x="344" y="218" class="sans" font-size="13" fill="#1D1D1F" fill-opacity="0.78">· 全部指标数值启用 tabular-nums</text>
+  </g>
+
+  <!-- Card 3: READING -->
+  <g transform="translate(48, 392)">
+    <rect width="576" height="256" rx="20" fill="#FFFFFF" stroke="#000000" stroke-opacity="0.07"/>
+    <!-- Mini Reading Wireframe -->
+    <rect x="20" y="20" width="300" height="216" rx="12" fill="#FBFBFD" stroke="#000000" stroke-opacity="0.06"/>
+    <rect x="66" y="42" width="132" height="10" rx="5" fill="#1D1D1F" fill-opacity="0.82"/>
+    <rect x="66" y="64" width="208" height="5" rx="2.5" fill="#1D1D1F" fill-opacity="0.28"/>
+    <rect x="66" y="76" width="196" height="5" rx="2.5" fill="#1D1D1F" fill-opacity="0.28"/>
+    <rect x="66" y="88" width="182" height="5" rx="2.5" fill="#1D1D1F" fill-opacity="0.28"/>
+    <rect x="66" y="110" width="208" height="44" rx="8" fill="#F2F2F7" stroke="#000000" stroke-opacity="0.05"/>
+    <rect x="80" y="124" width="112" height="4.5" rx="2" fill="#0071E3" fill-opacity="0.75"/>
+    <rect x="80" y="136" width="150" height="4.5" rx="2" fill="#1D1D1F" fill-opacity="0.35"/>
+    <rect x="66" y="170" width="204" height="5" rx="2.5" fill="#1D1D1F" fill-opacity="0.28"/>
+    <rect x="66" y="182" width="190" height="5" rx="2.5" fill="#1D1D1F" fill-opacity="0.28"/>
+    <rect x="66" y="194" width="144" height="5" rx="2.5" fill="#1D1D1F" fill-opacity="0.28"/>
+    <!-- Text Spec -->
+    <text x="344" y="48" class="mono" font-size="12" font-weight="500" fill="#0071E3">MODE 03 · READING</text>
+    <text x="344" y="76" class="sans" font-size="20" font-weight="600" letter-spacing="-0.4" fill="#1D1D1F">深度阅读模式</text>
+    <text x="344" y="102" class="sans" font-size="13" fill="#1D1D1F" fill-opacity="0.55">原型：Apple Developer Docs / Books</text>
+    <text x="344" y="140" class="sans" font-size="13" fill="#1D1D1F" fill-opacity="0.78">· 严格控制阅读行宽 60–68ch</text>
+    <text x="344" y="166" class="sans" font-size="13" fill="#1D1D1F" fill-opacity="0.78">· 中文正文行高 1.65，零多余边框</text>
+    <text x="344" y="192" class="sans" font-size="13" fill="#1D1D1F" fill-opacity="0.78">· 4 级 Label 透明度区分信息权重</text>
+    <text x="344" y="218" class="sans" font-size="13" fill="#1D1D1F" fill-opacity="0.78">· 浅灰静谧代码块 + 一键复制按钮</text>
+  </g>
+
+  <!-- Card 4: AMBIENT -->
+  <g transform="translate(656, 392)">
+    <rect width="576" height="256" rx="20" fill="#FFFFFF" stroke="#000000" stroke-opacity="0.07"/>
+    <!-- Mini Ambient Media Stage -->
+    <rect x="20" y="20" width="300" height="216" rx="12" fill="url(#ambientBg)"/>
+    <!-- Luminous abstract wave -->
+    <path d="M20 155 Q110 95 190 135 T320 110 L320 236 L20 236 Z" fill="#64D2FF" fill-opacity="0.16"/>
+    <!-- Album artwork center -->
+    <rect x="132" y="54" width="76" height="76" rx="12" fill="#FFFFFF" fill-opacity="0.16" stroke="#FFFFFF" stroke-opacity="0.28"/>
+    <circle cx="170" cy="92" r="18" fill="#0A84FF" fill-opacity="0.55"/>
+    <!-- Floating Vibrancy Bar -->
+    <rect x="44" y="166" width="252" height="48" rx="14" fill="#FFFFFF" fill-opacity="0.18" stroke="#FFFFFF" stroke-opacity="0.30"/>
+    <circle cx="72" cy="190" r="11" fill="#FFFFFF" fill-opacity="0.9"/>
+    <rect x="96" y="184" width="124" height="5" rx="2.5" fill="#FFFFFF" fill-opacity="0.82"/>
+    <rect x="96" y="195" width="76" height="4" rx="2" fill="#FFFFFF" fill-opacity="0.45"/>
+    <rect x="242" y="182" width="38" height="16" rx="8" fill="#0A84FF"/>
+    <!-- Text Spec -->
+    <text x="344" y="48" class="mono" font-size="12" font-weight="500" fill="#0071E3">MODE 04 · AMBIENT</text>
+    <text x="344" y="76" class="sans" font-size="20" font-weight="600" letter-spacing="-0.4" fill="#1D1D1F">沉浸媒体模式</text>
+    <text x="344" y="102" class="sans" font-size="13" fill="#1D1D1F" fill-opacity="0.55">原型：Apple Music / Photos / visionOS</text>
+    <text x="344" y="140" class="sans" font-size="13" fill="#1D1D1F" fill-opacity="0.78">· 内容铺满画布，浮层退隐边缘</text>
+    <text x="344" y="166" class="sans" font-size="13" fill="#1D1D1F" fill-opacity="0.78">· 必配 saturate(180%) + 1px 反射边</text>
+    <text x="344" y="192" class="sans" font-size="13" fill="#1D1D1F" fill-opacity="0.78">· 图上文字必加测量级 Scrim 遮罩</text>
+    <text x="344" y="218" class="sans" font-size="13" fill="#1D1D1F" fill-opacity="0.78">· 暗色层级越高灰度越亮，杜绝纯黑</text>
+  </g>
+</svg>

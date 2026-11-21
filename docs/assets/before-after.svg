@@ -1,0 +1,139 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 640" width="1280" height="640" role="img" aria-label="AI Slop vs Cupertino Craft visual comparison">
+  <defs>
+    <linearGradient id="slopBtn" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#6366F1"/>
+      <stop offset="50%" stop-color="#A855F7"/>
+      <stop offset="100%" stop-color="#EC4899"/>
+    </linearGradient>
+    <linearGradient id="slopTitle" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#A5B4FC"/>
+      <stop offset="50%" stop-color="#D8B4FE"/>
+      <stop offset="100%" stop-color="#F9A8D4"/>
+    </linearGradient>
+    <filter id="cardShadow" x="-10%" y="-10%" width="120%" height="125%">
+      <feDropShadow dx="0" dy="10" stdDeviation="18" flood-color="#000000" flood-opacity="0.07"/>
+    </filter>
+    <filter id="slopGlow" x="-10%" y="-10%" width="120%" height="125%">
+      <feDropShadow dx="0" dy="12" stdDeviation="20" flood-color="#7C3AED" flood-opacity="0.22"/>
+    </filter>
+    <style>
+      .sans { font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Plus Jakarta Sans", "PingFang SC", "Helvetica Neue", Arial, sans-serif; }
+      .mono { font-family: "SF Mono", "JetBrains Mono", ui-monospace, Menlo, monospace; }
+    </style>
+  </defs>
+
+  <!-- Studio Canvas -->
+  <rect width="1280" height="640" rx="24" fill="#F5F5F7"/>
+  <rect x="0.5" y="0.5" width="1279" height="639" rx="23.5" fill="none" stroke="#000000" stroke-opacity="0.07"/>
+
+  <!-- Top Header Strip -->
+  <text x="48" y="54" class="sans" font-size="22" font-weight="600" letter-spacing="-0.4" fill="#1D1D1F">Before &amp; After · 同一需求的视觉分水岭</text>
+  <text x="48" y="80" class="sans" font-size="14" fill="#1D1D1F" fill-opacity="0.55">未加载规范的默认 AI 输出 vs. 读取 Cupertino Craft Skill 后的苹果级克制界面</text>
+
+  <!-- ================= LEFT: UNTRAINED AI SLOP ================= -->
+  <g transform="translate(48, 112)">
+    <text x="4" y="-12" class="sans" font-size="13" font-weight="600" fill="#D70015">BEFORE · 未约束 AI 默认输出（典型 AI Slop）</text>
+
+    <!-- Outer Slop Card -->
+    <rect x="0" y="6" width="564" height="474" rx="20" fill="#0F172A" stroke="#A855F7" stroke-opacity="0.45" stroke-width="1.5" filter="url(#slopGlow)"/>
+
+    <!-- Fake telemetry header -->
+    <circle cx="30" cy="40" r="4.5" fill="#34D399"/>
+    <text x="44" y="44" class="mono" font-size="11" letter-spacing="1.2" fill="#C4B5FD">// CLOUD_SYNC_V4.2 · ONLINE 12ms</text>
+    <rect x="444" y="27" width="96" height="24" rx="12" fill="#A855F7" fill-opacity="0.22" stroke="#C084FC" stroke-opacity="0.45"/>
+    <text x="492" y="43" text-anchor="middle" class="sans" font-size="11" font-weight="500" fill="#E9D5FF">AI Powered</text>
+
+    <!-- Stacked Pill Sandwich -->
+    <rect x="24" y="64" width="78" height="22" rx="11" fill="#6366F1" fill-opacity="0.22" stroke="#818CF8" stroke-opacity="0.4"/>
+    <text x="63" y="79" text-anchor="middle" class="sans" font-size="11" fill="#C7D2FE">Pro Tier</text>
+
+    <rect x="110" y="64" width="102" height="22" rx="11" fill="#10B981" fill-opacity="0.22" stroke="#34D399" stroke-opacity="0.4"/>
+    <text x="161" y="79" text-anchor="middle" class="sans" font-size="11" fill="#A7F3D0">99.9% Healthy</text>
+
+    <rect x="220" y="64" width="84" height="22" rx="11" fill="#0EA5E9" fill-opacity="0.22" stroke="#38BDF8" stroke-opacity="0.4"/>
+    <text x="262" y="79" text-anchor="middle" class="sans" font-size="11" fill="#BAE6FD">Auto Sync</text>
+
+    <rect x="312" y="64" width="82" height="22" rx="11" fill="#F59E0B" fill-opacity="0.22" stroke="#FBBF24" stroke-opacity="0.4"/>
+    <text x="353" y="79" text-anchor="middle" class="sans" font-size="11" fill="#FDE68A">Turbo Mode</text>
+
+    <!-- Gradient Hype Headline -->
+    <text x="24" y="126" class="sans" font-size="22" font-weight="700" fill="url(#slopTitle)">赋能您的下一代智能云端空间！</text>
+    <text x="24" y="150" class="sans" font-size="13" fill="#94A3B8">无缝整合您的海量数字资产，带来革命性的效率飞跃。</text>
+
+    <!-- Nested Cards-in-Cards with Thick Left Border -->
+    <rect x="24" y="176" width="516" height="82" rx="18" fill="#1E293B" stroke="#334155" stroke-width="1.2"/>
+    <rect x="24" y="176" width="5" height="82" rx="2.5" fill="#A855F7"/>
+    <text x="46" y="208" class="sans" font-size="15" font-weight="600" fill="#F8FAFC">照片图库智能备份</text>
+    <text x="46" y="232" class="sans" font-size="12.5" fill="#94A3B8">AI 引擎已实时扫描 48,210 张高画质影像</text>
+    <text x="518" y="222" text-anchor="end" class="sans" font-size="16" font-weight="700" fill="#D8B4FE">128.4 GB</text>
+
+    <rect x="24" y="272" width="516" height="82" rx="18" fill="#1E293B" stroke="#334155" stroke-width="1.2"/>
+    <rect x="24" y="272" width="5" height="82" rx="2.5" fill="#06B6D4"/>
+    <text x="46" y="304" class="sans" font-size="15" font-weight="600" fill="#F8FAFC">文稿与桌面云端同步</text>
+    <text x="46" y="328" class="sans" font-size="12.5" fill="#94A3B8">多端毫秒级无缝同步中</text>
+    <text x="518" y="318" text-anchor="end" class="sans" font-size="16" font-weight="700" fill="#67E8F9">42.1 GB</text>
+
+    <!-- Neon Gradient CTA -->
+    <rect x="24" y="382" width="516" height="48" rx="18" fill="url(#slopBtn)"/>
+    <text x="282" y="411" text-anchor="middle" class="sans" font-size="14.5" font-weight="600" fill="#FFFFFF">立即开启无缝云端体验</text>
+
+    <!-- Bottom Problem Annotations -->
+    <text x="24" y="458" class="mono" font-size="11.5" fill="#F87171">× 紫粉霓虹渐变  × 卡片套卡片  × 粗左边框  × 胶囊标签墙  × 假状态点</text>
+  </g>
+
+  <!-- ================= RIGHT: CUPERTINO CRAFT ================= -->
+  <g transform="translate(668, 112)">
+    <text x="4" y="-12" class="sans" font-size="13" font-weight="600" fill="#248A3D">AFTER · 读取 Cupertino Craft Skill 后（Apple HIG 规范态）</text>
+
+    <!-- Outer Apple Studio Frame -->
+    <rect x="0" y="6" width="564" height="474" rx="24" fill="#FFFFFF" stroke="#000000" stroke-opacity="0.07" filter="url(#cardShadow)"/>
+
+    <!-- Inner Canvas (Concentric r = 24 - 12 = 12) -->
+    <rect x="16" y="22" width="532" height="404" rx="14" fill="#F5F5F7"/>
+
+    <!-- Quiet Unboxed Metadata (Zero-Pill) -->
+    <text x="40" y="58" class="sans" font-size="12.5" fill="#1D1D1F" fill-opacity="0.48">iCloud+  ·  2 TB 方案  ·  已用 170.5 GB</text>
+    <text x="40" y="90" class="sans" font-size="24" font-weight="600" letter-spacing="-0.6" fill="#1D1D1F">云端存储空间</text>
+    <text x="524" y="88" text-anchor="end" class="mono" font-size="13" font-weight="500" fill="#1D1D1F" fill-opacity="0.58">8.5% 已用</text>
+
+    <!-- Clean Segmented Storage Bar -->
+    <rect x="40" y="108" width="484" height="10" rx="5" fill="#000000" fill-opacity="0.07"/>
+    <rect x="40" y="108" width="268" height="10" rx="5" fill="#0071E3"/>
+    <rect x="311" y="108" width="92" height="10" rx="5" fill="#34C759"/>
+
+    <!-- Grouped Inset List (Zero Nested Borders!) -->
+    <rect x="40" y="138" width="484" height="196" rx="16" fill="#FFFFFF" stroke="#000000" stroke-opacity="0.06"/>
+
+    <!-- Row 1 -->
+    <text x="58" y="170" class="sans" font-size="15" font-weight="500" fill="#1D1D1F">照片图库</text>
+    <text x="58" y="190" class="sans" font-size="12.5" fill="#1D1D1F" fill-opacity="0.48">上次同步：2 分钟前</text>
+    <text x="488" y="182" text-anchor="end" class="mono" font-size="14" fill="#1D1D1F" fill-opacity="0.65">128.4 GB</text>
+    <path d="M500 172 L506 177 L500 182" fill="none" stroke="#1D1D1F" stroke-opacity="0.28" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+
+    <!-- Indented 1px Hairline Divider (18px inset) -->
+    <line x1="58" y1="204" x2="524" y2="204" stroke="#000000" stroke-opacity="0.08" stroke-width="1"/>
+
+    <!-- Row 2 -->
+    <text x="58" y="236" class="sans" font-size="15" font-weight="500" fill="#1D1D1F">文稿与桌面</text>
+    <text x="58" y="256" class="sans" font-size="12.5" fill="#1D1D1F" fill-opacity="0.48">已开启跨设备实时同步</text>
+    <text x="488" y="248" text-anchor="end" class="mono" font-size="14" fill="#1D1D1F" fill-opacity="0.65">42.1 GB</text>
+    <path d="M500 238 L506 243 L500 248" fill="none" stroke="#1D1D1F" stroke-opacity="0.28" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+
+    <!-- Indented 1px Hairline Divider -->
+    <line x1="58" y1="270" x2="524" y2="270" stroke="#000000" stroke-opacity="0.08" stroke-width="1"/>
+
+    <!-- Row 3 -->
+    <text x="58" y="301" class="sans" font-size="15" font-weight="500" fill="#1D1D1F">设备备份</text>
+    <text x="58" y="321" class="sans" font-size="12.5" fill="#1D1D1F" fill-opacity="0.48">MacBook Pro · iPhone</text>
+    <text x="488" y="313" text-anchor="end" class="mono" font-size="14" fill="#1D1D1F" fill-opacity="0.65">0.0 GB</text>
+    <path d="M500 303 L506 308 L500 313" fill="none" stroke="#1D1D1F" stroke-opacity="0.28" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+
+    <!-- Footer Action Strip (Single Accent CTA) -->
+    <text x="40" y="388" class="sans" font-size="13" fill="#1D1D1F" fill-opacity="0.50">剩余可用空间 1.83 TB</text>
+    <rect x="400" y="364" width="124" height="36" rx="18" fill="#0071E3"/>
+    <text x="462" y="387" text-anchor="middle" class="sans" font-size="13.5" font-weight="500" fill="#FFFFFF">管理存储方案</text>
+
+    <!-- Bottom Positive Annotations -->
+    <text x="20" y="458" class="mono" font-size="11.5" fill="#248A3D">✓ Grouped Inset List  ✓ 同心圆角  ✓ 去胶囊元数据  ✓ 60-30-10 单主色  ✓ Tabular Nums</text>
+  </g>
+</svg>

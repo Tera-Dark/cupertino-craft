@@ -1,0 +1,136 @@
+/* ==========================================================================
+   Cupertino Craft — Apple-Grade Semantic Design Tokens (Tailwind v4 Ready)
+   直接复制到项目的全局样式表 (src/index.css / app/globals.css)
+   ========================================================================== */
+
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  /* 跨平台与 Apple 原生兼具的光学字体栈 */
+  --font-display: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Plus Jakarta Sans", "PingFang SC", "Hiragino Sans GB", sans-serif;
+  --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "DM Sans", "PingFang SC", "Hiragino Sans GB", sans-serif;
+  --font-mono: "SF Mono", "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+:root {
+  /* 60% 主画布与 30% 结构表面 */
+  --surface-canvas: #F5F5F7;
+  --surface-primary: #FFFFFF;
+  --surface-secondary: #FBFBFD;
+  --surface-grouped: #ECECF0;
+  --surface-elevated: #FFFFFF;
+
+  /* 四级语义文字透明度 */
+  --label-primary: #1D1D1F;
+  --label-secondary: rgba(29, 29, 31, 0.66);
+  --label-tertiary: rgba(29, 29, 31, 0.42);
+  --label-quaternary: rgba(29, 29, 31, 0.22);
+
+  /* 发丝分隔线 */
+  --separator-hairline: rgba(0, 0, 0, 0.08);
+  --separator-strong: rgba(0, 0, 0, 0.14);
+
+  /* 10% 单一强调色与状态语义色 */
+  --accent: #0071E3;
+  --accent-hover: #0077ED;
+  --accent-tint: rgba(0, 113, 227, 0.10);
+  --semantic-green: #248A3D;
+  --semantic-amber: #B25000;
+  --semantic-red: #D70015;
+
+  /* 四档 Vibrancy 毛玻璃材质 */
+  --material-ultrathin: rgba(255, 255, 255, 0.46);
+  --material-thin: rgba(255, 255, 255, 0.66);
+  --material-regular: rgba(255, 255, 255, 0.78);
+  --material-thick: rgba(255, 255, 255, 0.90);
+  --material-border: rgba(255, 255, 255, 0.52);
+
+  /* 克制物理阴影（仅用于浮层与激活滑块） */
+  --shadow-control: 0 1px 2px rgba(0, 0, 0, 0.06), 0 0.5px 1px rgba(0, 0, 0, 0.04);
+  --shadow-sheet: 0 16px 40px rgba(0, 0, 0, 0.10), 0 1px 3px rgba(0, 0, 0, 0.05);
+
+  /* 同心圆角基准 */
+  --radius-control: 8px;
+  --radius-card: 16px;
+  --radius-sheet: 24px;
+
+  /* Apple 物理曲线回退 */
+  --ease-apple-snappy: cubic-bezier(0.2, 0, 0, 1);
+  --ease-apple-smooth: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.dark {
+  /* Dark Mode 原则：层级越高，灰度越亮 */
+  --surface-canvas: #0B0B0D;
+  --surface-primary: #161618;
+  --surface-secondary: #1C1C1E;
+  --surface-grouped: #262629;
+  --surface-elevated: #2C2C2E;
+
+  --label-primary: #F5F5F7;
+  --label-secondary: rgba(245, 245, 247, 0.68);
+  --label-tertiary: rgba(245, 245, 247, 0.42);
+  --label-quaternary: rgba(245, 245, 247, 0.20);
+
+  --separator-hairline: rgba(255, 255, 255, 0.10);
+  --separator-strong: rgba(255, 255, 255, 0.18);
+
+  --accent: #0A84FF;
+  --accent-hover: #409CFF;
+  --accent-tint: rgba(10, 132, 255, 0.18);
+  --semantic-green: #30D158;
+  --semantic-amber: #FF9F0A;
+  --semantic-red: #FF453A;
+
+  --material-ultrathin: rgba(28, 28, 30, 0.44);
+  --material-thin: rgba(28, 28, 30, 0.62);
+  --material-regular: rgba(28, 28, 30, 0.76);
+  --material-thick: rgba(36, 36, 38, 0.88);
+  --material-border: rgba(255, 255, 255, 0.12);
+
+  --shadow-control: 0 1px 2px rgba(0, 0, 0, 0.35);
+  --shadow-sheet: 0 20px 48px rgba(0, 0, 0, 0.55);
+}
+
+/* 光学排版与等宽数字基础设施 */
+html {
+  font-family: var(--font-sans);
+  background-color: var(--surface-canvas);
+  color: var(--label-primary);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.dark body {
+  /* 暗底浅字光学微补偿 */
+  letter-spacing: 0.006em;
+}
+
+h1, h2, h3 {
+  font-family: var(--font-display);
+  text-wrap: balance;
+}
+
+.apple-numeric {
+  font-variant-numeric: tabular-nums;
+}
+
+.apple-vibrancy-regular {
+  background-color: var(--material-regular);
+  backdrop-filter: saturate(180%) blur(24px);
+  -webkit-backdrop-filter: saturate(180%) blur(24px);
+  border: 1px solid var(--material-border);
+}
+
+.apple-focus:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 38%, transparent);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
