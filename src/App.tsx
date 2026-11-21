@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { Check, Moon, Sun } from 'lucide-react';
 import { SKILL_FILES, buildCombinedSkillMarkdown } from './data/skillFiles';
 import { createZipBlob, triggerFileDownload } from './utils/zipBuilder';
+import { copyToClipboard } from './utils/clipboard';
 import { OverviewSection } from './components/OverviewSection';
 import { SkillExplorer } from './components/SkillExplorer';
 import { CommandPlaybooks } from './components/CommandPlaybooks';
@@ -20,7 +21,13 @@ const NAV_ITEMS: { key: AppTab; label: string }[] = [
 
 export default function App() {
   const [activeTab, setActiveTab] = useState<AppTab>('overview');
-  const [darkMode, setDarkMode] = useState<boolean>(false);
+  const [darkMode, setDarkMode] = useState<boolean>(() => {
+    if (typeof window === 'undefined') return false;
+    const saved = window.localStorage.getItem('cc-theme');
+    if (saved === 'dark') return true;
+    if (saved === 'light') return false;
+    return window.matchMedia?.('(prefers-color-scheme: dark)').matches ?? false;
+  });
   const [combinedCopied, setCombinedCopied] = useState<boolean>(false);
   const [toastMessage, setToastMessage] = useState<string | null>(null);
 
@@ -31,6 +38,11 @@ export default function App() {
     } else {
       root.classList.remove('dark');
     }
+    try {
+      window.localStorage.setItem('cc-theme', darkMode ? 'dark' : 'light');
+    } catch {
+      // Ignore storage quota / sandbox restrictions
+    }
   }, [darkMode]);
 
   const showToast = (msg: string) => {
@@ -40,9 +52,9 @@ export default function App() {
     }, 2400);
   };
 
-  const handleCopyCombined = () => {
+  const handleCopyCombined = async () => {
     const combined = buildCombinedSkillMarkdown();
-    navigator.clipboard.writeText(combined);
+    await copyToClipboard(combined);
     setCombinedCopied(true);
     showToast('已复制完整合并版 Skill（可直接粘贴到任意 AI）');
     setTimeout(() => setCombinedCopied(false), 2000);
@@ -61,7 +73,7 @@ export default function App() {
     ];
     const blob = createZipBlob(entries);
     triggerFileDownload(blob, 'cupertino-craft-skill.zip');
-    showToast('已导出 cupertino-craft-skill.zip（含 12 份 GitHub 就绪文件与单文件版）');
+    showToast(`已导出 cupertino-craft-skill.zip（共 ${entries.length} 份 GitHub 就绪文件）`);
   };
 
   const navigateTo = (tab: AppTab) => {
@@ -86,7 +98,7 @@ export default function App() {
           {/* Zone 2: 5 Concise Single-Line Nav Links */}
           <nav
             aria-label="主导航"
-            className="hidden md:flex items-center gap-7 text-[13.5px] font-medium"
+            className="hidden md:flex h-full items-center gap-7 text-[13.5px] font-medium"
           >
             {NAV_ITEMS.map((item) => {
               const active = activeTab === item.key;
@@ -94,8 +106,9 @@ export default function App() {
                 <button
                   key={item.key}
                   type="button"
+                  aria-current={active ? 'page' : undefined}
                   onClick={() => navigateTo(item.key)}
-                  className={`relative py-1 transition-colors whitespace-nowrap shrink-0 ${
+                  className={`relative flex h-full items-center transition-colors whitespace-nowrap shrink-0 ${
                     active
                       ? 'text-[#1D1D1F] dark:text-[#F5F5F7]'
                       : 'text-black/52 hover:text-[#1D1D1F] dark:text-white/55 dark:hover:text-[#F5F5F7]'
@@ -103,7 +116,7 @@ export default function App() {
                 >
                   {item.label}
                   {active && (
-                    <span className="absolute inset-x-0 -bottom-[17px] h-[1.5px] bg-[#0071E3] dark:bg-[#0A84FF]" />
+                    <span className="absolute inset-x-0 bottom-0 h-[1.5px] bg-[#0071E3] dark:bg-[#0A84FF]" />
                   )}
                 </button>
               );

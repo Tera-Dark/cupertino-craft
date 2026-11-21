@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { motion } from 'motion/react';
 import { Check, ChevronRight, Copy, Play, RotateCcw } from 'lucide-react';
+import { copyToClipboard } from '../utils/clipboard';
 
 type LabTab = 'compare' | 'geometry' | 'materials' | 'spring';
 
@@ -118,15 +119,15 @@ export function InteractiveLab() {
       : 'rgba(255, 255, 255, 0.14)'
   };`;
 
-  const copyRadiusSnippet = () => {
+  const copyRadiusSnippet = async () => {
     const code = `<div style={{ borderRadius: '${outerRadius}px', padding: '${padding}px' }}>\n  <div style={{ borderRadius: '${innerRadius}px' }} />\n</div>`;
-    navigator.clipboard.writeText(code);
+    await copyToClipboard(code);
     setCopiedRadius(true);
     setTimeout(() => setCopiedRadius(false), 1800);
   };
 
-  const copyGlassSnippet = () => {
-    navigator.clipboard.writeText(materialCss);
+  const copyGlassSnippet = async () => {
+    await copyToClipboard(materialCss);
     setCopiedGlass(true);
     setTimeout(() => setCopiedGlass(false), 1800);
   };
@@ -429,6 +430,7 @@ export function InteractiveLab() {
                 </div>
                 <input
                   type="range"
+                  aria-label="外层圆角像素值"
                   min={12}
                   max={40}
                   step={2}
@@ -449,6 +451,7 @@ export function InteractiveLab() {
                 </div>
                 <input
                   type="range"
+                  aria-label="容器内边距像素值"
                   min={4}
                   max={24}
                   step={2}
@@ -457,6 +460,12 @@ export function InteractiveLab() {
                   className="w-full accent-[#0071E3]"
                 />
               </div>
+
+              {innerRadius === 0 && (
+                <p className="rounded-[10px] bg-[#0071E3]/[0.06] dark:bg-[#0A84FF]/[0.12] px-3.5 py-2.5 text-[12.5px] leading-[1.55] text-[#1D1D1F]/80 dark:text-[#F5F5F7]/80">
+                  当 padding ≥ r_outer 时公式收敛为 0px；此时内部组件不再受外框弧度牵引，可按组件独立标准圆角（8px–10px）设定。
+                </p>
+              )}
             </div>
 
             <button
@@ -613,6 +622,7 @@ export function InteractiveLab() {
               <button
                 type="button"
                 role="switch"
+                aria-label="切换色彩提纯 saturate(180%)"
                 aria-checked={useSaturate}
                 onClick={() => setUseSaturate((v) => !v)}
                 className={`relative h-7 w-12 rounded-full transition-colors ${
@@ -621,7 +631,7 @@ export function InteractiveLab() {
               >
                 <span
                   className={`block h-6 w-6 rounded-full bg-white shadow transition-transform ${
-                    useSaturate ? 'translate-x-5.5' : 'translate-x-0.5'
+                    useSaturate ? 'translate-x-[22px]' : 'translate-x-[2px]'
                   }`}
                 />
               </button>
@@ -765,9 +775,18 @@ export function InteractiveLab() {
               return (
                 <div
                   key={preset.id}
+                  role="button"
+                  tabIndex={0}
                   onClick={() => {
                     setSelectedSpring(preset.id);
                     setSpringToggled((v) => !v);
+                  }}
+                  onKeyDown={(e) => {
+                    if (e.key === 'Enter' || e.key === ' ') {
+                      e.preventDefault();
+                      setSelectedSpring(preset.id);
+                      setSpringToggled((v) => !v);
+                    }
                   }}
                   className={`cursor-pointer rounded-[16px] p-4 sm:p-5 transition ${
                     isSelected

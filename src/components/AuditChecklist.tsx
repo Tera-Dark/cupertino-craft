@@ -1,11 +1,13 @@
-import React, { useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import { Check, Copy, RotateCcw } from 'lucide-react';
 import { ANTI_SLOP_RULES, type AntiSlopRule } from '../data/commandsAndRules';
+import { copyToClipboard } from '../utils/clipboard';
 
 type CategoryFilter = 'all' | AntiSlopRule['category'];
+type SeverityFilter = 'all' | AntiSlopRule['severity'];
 
 const CATEGORIES: { key: CategoryFilter; label: string }[] = [
-  { key: 'all', label: '全部规则' },
+  { key: 'all', label: '全部类别' },
   { key: 'geometry', label: '几何与空间' },
   { key: 'chrome', label: '去装饰与克制' },
   { key: 'color', label: '色彩与材质' },
@@ -13,17 +15,43 @@ const CATEGORIES: { key: CategoryFilter; label: string }[] = [
   { key: 'motion', label: '动效与交互' },
 ];
 
+const SEVERITIES: { key: SeverityFilter; label: string }[] = [
+  { key: 'all', label: '全部级别' },
+  { key: 'P0', label: 'P0 阻断' },
+  { key: 'P1', label: 'P1 严重' },
+  { key: 'P2', label: 'P2 打磨' },
+];
+
 export function AuditChecklist() {
   const [category, setCategory] = useState<CategoryFilter>('all');
-  const [checkedIds, setCheckedIds] = useState<Record<string, boolean>>({});
+  const [severity, setSeverity] = useState<SeverityFilter>('all');
+  const [checkedIds, setCheckedIds] = useState<Record<string, boolean>>(() => {
+    if (typeof window === 'undefined') return {};
+    try {
+      const saved = window.localStorage.getItem('cc-audit-checked');
+      return saved ? (JSON.parse(saved) as Record<string, boolean>) : {};
+    } catch {
+      return {};
+    }
+  });
   const [copiedPrompt, setCopiedPrompt] = useState(false);
+
+  useEffect(() => {
+    try {
+      window.localStorage.setItem('cc-audit-checked', JSON.stringify(checkedIds));
+    } catch {
+      // Ignore storage restrictions
+    }
+  }, [checkedIds]);
 
   const filtered = useMemo(
     () =>
-      category === 'all'
-        ? ANTI_SLOP_RULES
-        : ANTI_SLOP_RULES.filter((r) => r.category === category),
-    [category]
+      ANTI_SLOP_RULES.filter(
+        (r) =>
+          (category === 'all' || r.category === category) &&
+          (severity === 'all' || r.severity === severity)
+      ),
+    [category, severity]
   );
 
   const checkedCount = useMemo(
@@ -35,15 +63,15 @@ export function AuditChecklist() {
     setCheckedIds((prev) => ({ ...prev, [id]: !prev[id] }));
   };
 
-  const handleCopyAuditPrompt = () => {
+  const handleCopyAuditPrompt = async () => {
     const prompt = [
       '请作为遵循 Cupertino Craft (Apple HIG × Impeccable) 的资深设计工程师，对当前界面代码执行 /cupertino audit 确定性审查。',
-      '逐条检查以下核心红线，按 P0（阻断）/ P1（严重）/ P2（打磨）输出定位与修复 Diff：',
+      '逐条检查以下 28 条核心红线，按 P0（阻断）/ P1（严重）/ P2（打磨）输出定位与修复 Diff：',
       ...ANTI_SLOP_RULES.map(
         (r) => `- [${r.code}][${r.severity}] ${r.title}：${r.whyItMatters}`
       ),
     ].join('\n');
-    navigator.clipboard.writeText(prompt);
+    await copyToClipboard(prompt);
     setCopiedPrompt(true);
     setTimeout(() => setCopiedPrompt(false), 1800);
   };
@@ -93,47 +121,99 @@ export function AuditChecklist() {
       </div>
 
       {/* Filter & Progress Bar */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 rounded-[16px] bg-white dark:bg-[#161618] px-5 py-3.5 ring-1 ring-black/[0.06] dark:ring-white/[0.08]">
-        <div
-          role="tablist"
-          aria-label="按类别筛选审计规则"
-          className="inline-flex flex-wrap rounded-[9px] bg-black/[0.05] dark:bg-white/[0.08] p-0.5 self-start sm:self-auto"
-        >
-          {CATEGORIES.map((c) => {
-            const active = category === c.key;
-            return (
-              <button
-                key={c.key}
-                role="tab"
-                type="button"
-                aria-selected={active}
-                onClick={() => setCategory(c.key)}
-                className={`rounded-[7px] px-3 py-1 text-[12.5px] font-medium transition whitespace-nowrap shrink-0 ${
-                  active
-                    ? 'bg-white dark:bg-[#2C2C2E] text-[#1D1D1F] dark:text-[#F5F5F7] shadow-[0_1px_2px_rgba(0,0,0,0.08)]'
-                    : 'text-black/55 hover:text-black dark:text-white/55 dark:hover:text-white'
-                }`}
-              >
-                {c.label}
-              </button>
-            );
-          })}
-        </div>
+      <div className="flex flex-col gap-3 rounded-[16px] bg-white dark:bg-[#161618] px-5 py-4 ring-1 ring-black/[0.06] dark:ring-white/[0.08]">
+        <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+          <div
+            role="tablist"
+            aria-label="按类别筛选审计规则"
+            className="inline-flex flex-wrap rounded-[9px] bg-black/[0.05] dark:bg-white/[0.08] p-0.5 self-start lg:self-auto"
+          >
+            {CATEGORIES.map((c) => {
+              const active = category === c.key;
+              return (
+                <button
+                  key={c.key}
+                  role="tab"
+                  type="button"
+                  aria-selected={active}
+                  onClick={() => setCategory(c.key)}
+                  className={`rounded-[7px] px-3 py-1 text-[12.5px] font-medium transition whitespace-nowrap shrink-0 ${
+                    active
+                      ? 'bg-white dark:bg-[#2C2C2E] text-[#1D1D1F] dark:text-[#F5F5F7] shadow-[0_1px_2px_rgba(0,0,0,0.08)]'
+                      : 'text-black/55 hover:text-black dark:text-white/55 dark:hover:text-white'
+                  }`}
+                >
+                  {c.label}
+                </button>
+              );
+            })}
+          </div>
 
-        <div className="flex items-center gap-3 text-[13px] text-black/55 dark:text-white/55 tabular-nums shrink-0">
-          <span>
-            自检进度 {checkedCount} / {ANTI_SLOP_RULES.length}
-          </span>
-          <div className="h-1.5 w-24 overflow-hidden rounded-full bg-black/[0.08] dark:bg-white/[0.12]">
-            <div
-              className="h-full bg-[#248A3D] dark:bg-[#30D158] transition-all duration-200"
-              style={{
-                width: `${(checkedCount / ANTI_SLOP_RULES.length) * 100}%`,
-              }}
-            />
+          <div className="flex items-center gap-3 text-[13px] text-black/55 dark:text-white/55 tabular-nums shrink-0">
+            <span>
+              自检进度 {checkedCount} / {ANTI_SLOP_RULES.length}
+            </span>
+            <div className="h-1.5 w-24 overflow-hidden rounded-full bg-black/[0.08] dark:bg-white/[0.12]">
+              <div
+                className="h-full bg-[#248A3D] dark:bg-[#30D158] transition-all duration-200"
+                style={{
+                  width: `${(checkedCount / ANTI_SLOP_RULES.length) * 100}%`,
+                }}
+              />
+            </div>
           </div>
         </div>
+
+        <div className="flex flex-wrap items-center justify-between gap-3 border-t border-black/[0.06] dark:border-white/[0.08] pt-3">
+          <div
+            role="tablist"
+            aria-label="按严重级别筛选"
+            className="inline-flex flex-wrap rounded-[9px] bg-black/[0.05] dark:bg-white/[0.08] p-0.5"
+          >
+            {SEVERITIES.map((s) => {
+              const active = severity === s.key;
+              return (
+                <button
+                  key={s.key}
+                  role="tab"
+                  type="button"
+                  aria-selected={active}
+                  onClick={() => setSeverity(s.key)}
+                  className={`rounded-[7px] px-2.5 py-1 text-[12px] font-medium transition whitespace-nowrap shrink-0 ${
+                    active
+                      ? 'bg-white dark:bg-[#2C2C2E] text-[#1D1D1F] dark:text-[#F5F5F7] shadow-[0_1px_2px_rgba(0,0,0,0.08)]'
+                      : 'text-black/55 hover:text-black dark:text-white/55 dark:hover:text-white'
+                  }`}
+                >
+                  {s.label}
+                </button>
+              );
+            })}
+          </div>
+          <span className="text-[12.5px] text-black/48 dark:text-white/48 tabular-nums">
+            当前显示 {filtered.length} / {ANTI_SLOP_RULES.length} 条规则
+          </span>
+        </div>
       </div>
+
+      {/* Empty Filter State */}
+      {filtered.length === 0 && (
+        <div className="rounded-[20px] bg-white dark:bg-[#161618] p-10 text-center ring-1 ring-black/[0.06] dark:ring-white/[0.08] space-y-3">
+          <p className="text-[15px] text-black/62 dark:text-white/62">
+            当前类别与级别组合下没有匹配规则。
+          </p>
+          <button
+            type="button"
+            onClick={() => {
+              setCategory('all');
+              setSeverity('all');
+            }}
+            className="rounded-full bg-[#0071E3] hover:bg-[#0077ED] dark:bg-[#0A84FF] px-4 py-2 text-[13px] font-medium text-white transition"
+          >
+            显示全部 28 条规则
+          </button>
+        </div>
+      )}
 
       {/* Rules List */}
       <div className="space-y-4">

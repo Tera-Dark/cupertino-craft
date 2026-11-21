@@ -9,6 +9,7 @@ import {
   ShieldCheck,
   Sliders,
 } from 'lucide-react';
+import { SKILL_FILES } from '../data/skillFiles';
 
 interface OverviewSectionProps {
   onNavigate: (tab: 'files' | 'commands' | 'lab' | 'audit') => void;
@@ -82,7 +83,7 @@ export function OverviewSection({
               <span aria-hidden="true">·</span>
               <span>Apple HIG 哲学</span>
               <span aria-hidden="true">·</span>
-              <span>12 份 GitHub 就绪文件</span>
+              <span>{SKILL_FILES.length + 1} 份 GitHub 就绪文件</span>
             </div>
 
             <h1 className="text-[36px] sm:text-[44px] font-semibold leading-[1.08] tracking-[-0.03em] text-[#1D1D1F] dark:text-[#F5F5F7]">
@@ -156,7 +157,7 @@ export function OverviewSection({
       {/* Core Metric / Architecture Strip (Full-Width Row Below Hero) */}
       <section className="grid grid-cols-2 lg:grid-cols-4 gap-4">
         {[
-          { value: '12 份', label: 'GitHub 就绪 Skill 文件', note: 'SKILL.md + 6 手册 + 剧本 + 3 模板 + MIT' },
+          { value: `${SKILL_FILES.length + 1} 份`, label: 'GitHub 就绪 Skill 文件', note: 'SKILL.md + 6 手册 + 剧本 + 3 模板 + 合并版' },
           { value: '12 条', label: '/cupertino 指令', note: '覆盖规划、调校、审计与抛光' },
           { value: '28 条', label: '确定性反 AI 味规则', note: '按 P0 / P1 / P2 客观定位破绽' },
           { value: '0 依赖', label: '跨模型通用生效', note: 'Claude · Cursor · Codex · 通用 LLM' },

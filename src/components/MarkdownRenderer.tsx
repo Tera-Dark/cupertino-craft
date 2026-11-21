@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { Check, Copy } from 'lucide-react';
+import { copyToClipboard } from '../utils/clipboard';
 
 interface MarkdownRendererProps {
   content: string;
@@ -63,8 +64,8 @@ function renderInline(text: string): React.ReactNode[] {
 function CodeBlock({ code, lang }: { code: string; lang: string }) {
   const [copied, setCopied] = useState(false);
 
-  const handleCopy = () => {
-    navigator.clipboard.writeText(code);
+  const handleCopy = async () => {
+    await copyToClipboard(code);
     setCopied(true);
     setTimeout(() => setCopied(false), 1800);
   };

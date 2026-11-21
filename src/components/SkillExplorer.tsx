@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import {
   Check,
   Copy,
@@ -9,6 +9,7 @@ import {
   Terminal,
 } from 'lucide-react';
 import { SKILL_FILES, type SkillFile } from '../data/skillFiles';
+import { copyToClipboard } from '../utils/clipboard';
 import { MarkdownRenderer } from './MarkdownRenderer';
 
 interface SkillExplorerProps {
@@ -32,6 +33,11 @@ export function SkillExplorer({
   const [selectedId, setSelectedId] = useState<string>(SKILL_FILES[0].id);
   const [viewMode, setViewMode] = useState<'rendered' | 'raw'>('rendered');
   const [copiedId, setCopiedId] = useState<string | null>(null);
+  const docBodyRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    docBodyRef.current?.scrollTo({ top: 0 });
+  }, [selectedId, viewMode]);
 
   const selectedFile = useMemo(
     () => SKILL_FILES.find((f) => f.id === selectedId) ?? SKILL_FILES[0],
@@ -45,8 +51,8 @@ export function SkillExplorer({
 
   const charCount = useMemo(() => selectedFile.content.length, [selectedFile]);
 
-  const handleCopyCurrent = () => {
-    navigator.clipboard.writeText(selectedFile.content);
+  const handleCopyCurrent = async () => {
+    await copyToClipboard(selectedFile.content);
     setCopiedId(selectedFile.id);
     setTimeout(() => setCopiedId(null), 1800);
   };
@@ -163,7 +169,7 @@ export function SkillExplorer({
               <div className="flex items-center gap-2 text-[13px] font-mono font-medium text-[#1D1D1F] dark:text-[#F5F5F7]">
                 <span className="truncate">cupertino-craft/{selectedFile.path}</span>
               </div>
-              <div className="mt-0.5 flex items-center gap-2 text-[12px] text-black/48 dark:text-white/48 tabular-nums">
+              <div className="mt-0.5 flex flex-wrap items-center gap-x-2 gap-y-0.5 text-[12px] text-black/48 dark:text-white/48 tabular-nums">
                 <span>{selectedFile.role}</span>
                 <span aria-hidden="true">·</span>
                 <span>{lineCount} 行</span>
@@ -221,7 +227,10 @@ export function SkillExplorer({
           </div>
 
           {/* Document Body */}
-          <div className="flex-1 overflow-y-auto px-6 sm:px-9 py-7 max-h-[760px]">
+          <div
+            ref={docBodyRef}
+            className="apple-scroll flex-1 overflow-y-auto px-6 sm:px-9 py-7 max-h-[760px]"
+          >
             {viewMode === 'raw' && selectedFile.language === 'markdown' ? (
               <pre className="overflow-x-auto rounded-[12px] bg-[#F5F5F7] dark:bg-[#111113] p-5 font-mono text-[12.5px] leading-[1.68] text-[#1D1D1F] dark:text-[#E5E5EA] whitespace-pre-wrap break-words">
                 {selectedFile.content}

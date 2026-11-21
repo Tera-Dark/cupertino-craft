@@ -4,7 +4,7 @@
 
 ---
 
-## 目录结构（12 份标准 Skill 文件）
+## 目录结构（14 份标准 Skill 文件）
 
 ```text
 cupertino-craft/

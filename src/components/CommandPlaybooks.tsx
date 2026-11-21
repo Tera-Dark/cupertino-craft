@@ -4,6 +4,7 @@ import {
   CUPERTINO_COMMANDS,
   type CommandPhase,
 } from '../data/commandsAndRules';
+import { copyToClipboard } from '../utils/clipboard';
 
 const PHASES: { key: CommandPhase; label: string }[] = [
   { key: 'all', label: '全部 12 条' },
@@ -34,8 +35,8 @@ export function CommandPlaybooks() {
     [filtered, selectedId]
   );
 
-  const copyText = (text: string, key: string) => {
-    navigator.clipboard.writeText(text);
+  const copyText = async (text: string, key: string) => {
+    await copyToClipboard(text);
     setCopiedKey(key);
     setTimeout(() => setCopiedKey(null), 1800);
   };
