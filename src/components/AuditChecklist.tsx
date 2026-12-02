@@ -13,6 +13,7 @@ const CATEGORIES: { key: CategoryFilter; label: string }[] = [
   { key: 'color', label: '色彩与材质' },
   { key: 'typography', label: '排版与文案' },
   { key: 'motion', label: '动效与交互' },
+  { key: 'interaction', label: '液态玻璃与交互' },
 ];
 
 const SEVERITIES: { key: SeverityFilter; label: string }[] = [
@@ -65,8 +66,8 @@ export function AuditChecklist() {
 
   const handleCopyAuditPrompt = async () => {
     const prompt = [
-      '请作为遵循 Cupertino Craft (Apple HIG × Impeccable) 的资深设计工程师，对当前界面代码执行 /cupertino audit 确定性审查。',
-      '逐条检查以下 28 条核心红线，按 P0（阻断）/ P1（严重）/ P2（打磨）输出定位与修复 Diff：',
+      '请作为遵循 Cupertino Craft v2.0 (Apple 2026 HIG × Impeccable) 的资深设计工程师，对当前界面源码执行 /cupertino audit 确定性审查。',
+      `逐条检查以下 ${ANTI_SLOP_RULES.length} 条核心红线，按 P0（阻断）/ P1（严重）/ P2（打磨）输出具体 path:line 定位、实测数值与修复 Diff：`,
       ...ANTI_SLOP_RULES.map(
         (r) => `- [${r.code}][${r.severity}] ${r.title}：${r.whyItMatters}`
       ),
@@ -210,7 +211,7 @@ export function AuditChecklist() {
             }}
             className="rounded-full bg-[#0071E3] hover:bg-[#0077ED] dark:bg-[#0A84FF] px-4 py-2 text-[13px] font-medium text-white transition"
           >
-            显示全部 28 条规则
+            显示全部 {ANTI_SLOP_RULES.length} 条规则
           </button>
         </div>
       )}

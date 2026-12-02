@@ -7,7 +7,7 @@ import {
 import { copyToClipboard } from '../utils/clipboard';
 
 const PHASES: { key: CommandPhase; label: string }[] = [
-  { key: 'all', label: '全部 12 条' },
+  { key: 'all', label: `全部 ${CUPERTINO_COMMANDS.length} 条` },
   { key: 'shape', label: '规划与设定' },
   { key: 'steer', label: '苹果味调校' },
   { key: 'review', label: '诊断与审计' },
@@ -50,7 +50,7 @@ export function CommandPlaybooks() {
             /cupertino 指令路由器
           </h1>
           <p className="text-[14.5px] text-black/60 dark:text-white/62 max-w-[66ch]">
-            汲取 <span className="font-mono text-[13px]">pbakaus/impeccable</span> 的精准设计词表思路，用 12 条原子级动词替代模糊的"帮我做好看点"，每条指令直接路由到对应苹果设计手册。
+            融合 <span className="font-mono text-[13px]">pbakaus/impeccable</span> 的精准设计词表与 Apple 2026 HIG，用 {CUPERTINO_COMMANDS.length} 条原子级动词替代模糊的“帮我做好看点”，每条指令直接路由到对应专项手册。
           </p>
         </div>
 

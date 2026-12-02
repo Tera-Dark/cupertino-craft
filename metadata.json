@@ -1,6 +1,6 @@
 {
   "name": "Cupertino Craft",
-  "description": "融合 Impeccable 架构与 Apple HIG 设计哲学的 AI Agent 设计技能包与交互式规范工作台，让任意未训练模型稳定产出克制、精准的苹果味界面。",
+  "description": "融合 Impeccable 模块化架构、Apple 2026 HIG 八大原则、Liquid Glass 双层规范与五透镜评审法的 AI Agent 设计技能包与交互式工作台。",
   "requestFramePermissions": [],
   "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
 }

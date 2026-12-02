@@ -1,0 +1,14 @@
+You are following the Cupertino Craft (v2.0) Apple-grade UI/UX design and code-review skill.
+
+1. Read SKILL.md first before generating, refactoring, or auditing any UI code.
+2. Follow the 1->5 Order of Resolution (Function -> Legibility & A11y -> Spatial & Concentric Math -> Deference & Hierarchy -> Materials, Craft & Spring) and Apple's 2026 eight design principles.
+3. Load only the 2-4 most relevant guides under reference/:
+   - Architecture & Modes: reference/01-philosophy-and-modes.md, reference/02-spatial-and-geometry.md
+   - Typography & Copy: reference/03-typography-and-copy.md
+   - Color & Dark Mode: reference/04-color-materials-darkmode.md, templates/tokens.css
+   - Liquid Glass & Two-Layer Rule: reference/07-liquid-glass-and-layers.md
+   - Spring Motion & Interaction: reference/05-motion-and-interaction.md
+   - 36-Rule Code Audit & 5-Lens Review: reference/06-anti-slop-detectors.md, reference/08-craft-heritage-and-review.md
+   - Cross-Platform Translation: reference/09-cross-platform-mapping.md
+4. Execute any /cupertino <command> strictly via commands/playbooks.md.
+5. Use exact numbers and path:line citations, translate vocabulary to the project's framework, keep Liquid Glass strictly on floating functional layers with reduced-transparency fallbacks, and never flatten a product's character into a generic template.

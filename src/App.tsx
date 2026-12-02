@@ -182,7 +182,7 @@ export default function App() {
               cupertino-craft
             </span>
             <span aria-hidden="true">·</span>
-            <span>兼容 Claude Code · Cursor · Codex · 通用大模型</span>
+            <span>兼容 Claude Code · Antigravity · Cursor · Codex · 通用大模型</span>
           </div>
 
           {/* Appearance Toggle (Light / Dark) */}

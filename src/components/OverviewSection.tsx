@@ -10,6 +10,7 @@ import {
   Sliders,
 } from 'lucide-react';
 import { SKILL_FILES } from '../data/skillFiles';
+import { ANTI_SLOP_RULES, CUPERTINO_COMMANDS } from '../data/commandsAndRules';
 
 interface OverviewSectionProps {
   onNavigate: (tab: 'files' | 'commands' | 'lab' | 'audit') => void;
@@ -81,7 +82,7 @@ export function OverviewSection({
             <div className="flex items-center gap-2 text-[13px] font-medium text-black/50 dark:text-white/50">
               <span>Impeccable 架构</span>
               <span aria-hidden="true">·</span>
-              <span>Apple HIG 哲学</span>
+              <span>Apple 2026 HIG × Liquid Glass</span>
               <span aria-hidden="true">·</span>
               <span>{SKILL_FILES.length + 1} 份 GitHub 就绪文件</span>
             </div>
@@ -91,7 +92,7 @@ export function OverviewSection({
             </h1>
 
             <p className="text-[15.5px] leading-[1.68] text-black/65 dark:text-white/68 max-w-[54ch]">
-              Cupertino Craft 将 <span className="font-medium text-[#1D1D1F] dark:text-[#F5F5F7]">pbakaus/impeccable</span> 的模块化 Skill 路由、12 条设计调校指令与确定性反 AI Slop 检测机制，与苹果 Clarity · Deference · Depth 设计哲学深度融合，把"高级感"转化为任何大模型都可直接执行的数学公式与代码红线。
+              Cupertino Craft 将 <span className="font-medium text-[#1D1D1F] dark:text-[#F5F5F7]">Impeccable</span> 的模块化 Skill 路由与确定性检测，与 <span className="font-medium text-[#1D1D1F] dark:text-[#F5F5F7]">Apple 2026 八大原则、Liquid Glass 双层架构、五透镜评审法及跨端词表</span> 深度融合，让模型既守住几何与无障碍红线，又不把产品磨平成无聊白板。
             </p>
           </div>
 
@@ -157,10 +158,10 @@ export function OverviewSection({
       {/* Core Metric / Architecture Strip (Full-Width Row Below Hero) */}
       <section className="grid grid-cols-2 lg:grid-cols-4 gap-4">
         {[
-          { value: `${SKILL_FILES.length + 1} 份`, label: 'GitHub 就绪 Skill 文件', note: 'SKILL.md + 6 手册 + 剧本 + 3 模板 + 合并版' },
-          { value: '12 条', label: '/cupertino 指令', note: '覆盖规划、调校、审计与抛光' },
-          { value: '28 条', label: '确定性反 AI 味规则', note: '按 P0 / P1 / P2 客观定位破绽' },
-          { value: '0 依赖', label: '跨模型通用生效', note: 'Claude · Cursor · Codex · 通用 LLM' },
+          { value: `${SKILL_FILES.length + 1} 份`, label: 'GitHub 就绪 Skill 文件', note: 'SKILL.md + 9 手册 + 3 端入口 + 合并版' },
+          { value: `${CUPERTINO_COMMANDS.length} 条`, label: '/cupertino 指令', note: '覆盖规划、液态玻璃、主见重构与审计' },
+          { value: `${ANTI_SLOP_RULES.length} 条`, label: '确定性反 AI 味规则', note: '按 P0 / P1 / P2 客观定位源码破绽' },
+          { value: '6 大端', label: '跨平台原生映射', note: 'Web · SwiftUI · Tauri · Electron · Flutter · RN' },
         ].map((stat) => (
           <div
             key={stat.label}
@@ -206,9 +207,9 @@ export function OverviewSection({
             },
             {
               index: '03',
-              title: '指令驱动的迭代闭环',
-              subtitle: 'Impeccable Command Loop',
-              desc: '引入 /cupertino clarify、/cupertino depth、/cupertino audit 等 12 条精确动词，替代模糊的"再好看点"，并通过 28 条确定性规则自查清零 AI 痕迹。',
+              title: '五透镜评审与工作室主见',
+              subtitle: 'Five Lenses × Craft POV',
+              desc: `引入 /cupertino glass、/cupertino craft、/cupertino critique 等 ${CUPERTINO_COMMANDS.length} 条指令与 ${ANTI_SLOP_RULES.length} 条确定性规则，杜绝“伪高级模板味”与 Liquid Glass 滥用。`,
             },
           ].map((pillar) => (
             <div
@@ -323,25 +324,25 @@ export function OverviewSection({
               tab: 'files' as const,
               icon: FileCode2,
               title: 'Skill 文件浏览器',
-              desc: '逐份阅读 SKILL.md、6 篇专项手册与 tokens.css，一键复制或打包下载。',
+              desc: '逐份阅读 SKILL.md、9 篇专项手册、多 Agent 入口与 tokens.css，一键复制或打包下载。',
             },
             {
               tab: 'commands' as const,
               icon: Layers,
-              title: '12 条 /cupertino 指令',
-              desc: '借鉴 Impeccable 词表，用精确动词控制 AI 调校排版、圆角、动效与降噪。',
+              title: `${CUPERTINO_COMMANDS.length} 条 /cupertino 指令`,
+              desc: '用精确动词控制 AI 调校排版、同心圆角、Liquid Glass、主见重构与五透镜评审。',
             },
             {
               tab: 'lab' as const,
               icon: Sliders,
               title: '实时苹果味实验台',
-              desc: '亲手对比 AI Slop vs 苹果味、推算同心圆角、测试毛玻璃与 WWDC 弹簧。',
+              desc: '亲手对比 AI Slop vs 苹果味、推算同心圆角、测试 Liquid Glass 降级与 WWDC 弹簧。',
             },
             {
               tab: 'audit' as const,
               icon: ShieldCheck,
-              title: '28 条反 AI 味审计',
-              desc: '逐条查看 ❌ 常见 AI 错法与 ✅ Apple 规范写法，一键复制审查指令。',
+              title: `${ANTI_SLOP_RULES.length} 条反 AI 味审计`,
+              desc: '逐条查看 ❌ 常见 AI 错法与 ✅ Apple 规范写法，一键复制源码审查指令。',
             },
           ].map((item) => {
             const Icon = item.icon;

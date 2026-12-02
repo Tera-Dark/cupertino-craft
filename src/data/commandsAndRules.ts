@@ -111,18 +111,36 @@ export const CUPERTINO_COMMANDS: CupertinoCommand[] = [
     command: '/cupertino depth',
     phase: 'steer',
     phaseLabel: '苹果味调校',
-    title: '同心圆角、发丝线与毛玻璃校准',
+    title: '同心圆角、发丝线与表面层级校准',
     impeccableOrigin: '融合 Impeccable /layout + /quieter',
-    applePrinciple: 'Depth · 几何与材质',
-    summary: '用 r_inner = r_outer - padding 修正所有嵌套圆角，并给浮层配上真正的 Vibrancy 毛玻璃。',
-    promptExample: '/cupertino depth 修正所有弹窗与卡片嵌套圆角，并校准顶栏毛玻璃通透感',
+    applePrinciple: 'Depth · 几何与层级',
+    summary: '用 r_inner = r_outer - padding 修正所有嵌套圆角，收敛边框阴影叠加并校准暗黑抬升阶梯。',
+    promptExample: '/cupertino depth 修正所有弹窗与卡片嵌套圆角，并校准暗色模式的 3 级表面抬升',
     steps: [
       '逐一核对嵌套容器内圆角与 padding 的数学差值',
       '将厚重 drop-shadow + 深色边框替换为 1px 发丝边或极浅底色差',
-      '为顶栏/浮层启用 saturate(180%) blur(20px) + 1px 内高光边',
+      '校验暗黑模式下 Elevation = Lighter 灰度递进与顶部微高光边',
     ],
-    beforeOutcome: '内外圆角打架形成不均缝隙，毛玻璃糊成一片脏灰',
-    afterOutcome: '转角如 CNC 精密铣削般平行同心，浮层通透轻盈',
+    beforeOutcome: '内外圆角打架形成不均缝隙，暗色下卡片层次完全塌陷',
+    afterOutcome: '转角如 CNC 精密铣削般平行同心，空间层级清晰可辨',
+  },
+  {
+    id: 'glass',
+    command: '/cupertino glass',
+    phase: 'steer',
+    phaseLabel: '苹果味调校',
+    title: 'Liquid Glass 双层架构与降级校准',
+    impeccableOrigin: '源自 Apple 2025+ HIG Liquid Glass',
+    applePrinciple: 'Deference · 功能浮层隔离',
+    summary: '清理误用在内容卡片的毛玻璃，按 Regular/Clear 匹配浮动功能层并补齐降透明度回退。',
+    promptExample: '/cupertino glass 审查当前页的毛玻璃用法，剥离内容层玻璃并补齐降透明度降级',
+    steps: [
+      '将玻璃材质严格限制在顶栏/侧栏/底部栏/Sheet 等浮动功能层，清除“玻璃套玻璃”',
+      '文字区用 Regular、富媒体上用 Clear（亮图加约 35% 暗遮罩），单屏着色主操作 ≤ 1~2 个',
+      '配置 prefers-reduced-transparency 与 prefers-contrast: more 实色高对比回退',
+    ],
+    beforeOutcome: '整页卡片全糊着脏灰毛玻璃，文字对比度崩塌且开启降透明度后失效',
+    afterOutcome: '内容层清晰锐利、功能浮层通透轻盈，滚动穿透与无障碍回退无缝衔接',
   },
   {
     id: 'spring',
@@ -165,36 +183,54 @@ export const CUPERTINO_COMMANDS: CupertinoCommand[] = [
     command: '/cupertino audit',
     phase: 'review',
     phaseLabel: '诊断与审计',
-    title: '28 条反 AI Slop 确定性审计',
-    impeccableOrigin: '源自 Impeccable /audit',
+    title: '36 条反 AI Slop 与 HIG 源码审计',
+    impeccableOrigin: 'Impeccable /audit × HIG Code Audit',
     applePrinciple: 'Craft · 零容忍门禁',
-    summary: '按 P0 / P1 / P2 严重度逐条扫描代码中的非苹果破绽、对比度漏洞与几何错误。',
-    promptExample: '/cupertino audit 扫描 src/components/Dashboard.tsx 并输出 P0–P2 整改清单',
+    summary: '按 P0 / P1 / P2 逐条扫描源码中的非苹果破绽、Liquid Glass 滥用、对比度与宽容度漏洞。',
+    promptExample: '/cupertino audit 扫描 src/components/Dashboard.tsx，输出带 path:line 的 P0–P2 整改清单',
     steps: [
-      '扫描 28 条确定性规则（嵌套卡片、胶囊元数据、粗左边框、呼吸绿点等）',
-      '检查 WCAG AA 对比度、44px 触控热区、单行防折行与暗色配对',
-      '输出定位到具体组件与属性的可执行修复方案',
+      '扫描 36 条确定性规则（嵌套卡片、胶囊墙、内容层毛玻璃、高频确认弹窗、新模板套路等）',
+      '实测 WCAG AA 对比度、44px 触控热区、容器自适应与降透明度/减动效降级',
+      '输出定位到具体 path:line 且适配当前技术栈的可执行修复 Diff',
     ],
-    beforeOutcome: '靠感觉说"好像不够精致"，却不知道改哪里',
-    afterOutcome: '精确列出 6 个 P0/P1 具体违规点并一键定向修复',
+    beforeOutcome: '靠感觉说“好像不够精致”，找不到具体哪一行破坏了质感或无障碍',
+    afterOutcome: '精确列出带行号与实测数值的 P0/P1 违规点并一键定向修复',
   },
   {
     id: 'critique',
     command: '/cupertino critique',
     phase: 'review',
     phaseLabel: '诊断与审计',
-    title: '四维苹果味设计师评审',
-    impeccableOrigin: '源自 Impeccable /critique',
-    applePrinciple: 'Clarity · Deference · Depth',
-    summary: '跳出单行 CSS，从整体信息层级、视线动线和呼吸感给出资深设计师级评审意见。',
-    promptExample: '/cupertino critique 以苹果 HIG 设计师视角评审当前主工作台的首屏体验',
+    title: '五透镜资深设计评审报告',
+    impeccableOrigin: 'Impeccable /critique × Apple Five Lenses',
+    applePrinciple: '2026 八大原则 · 全面体检',
+    summary: '依次通过无障碍、平台惯例、视觉主见、交互宽容度、文案五层透镜，输出专业评审报告。',
+    promptExample: '/cupertino critique 用五透镜法评审当前工作台首屏，给出 What/Why/Fix 与值得保留的亮点',
     steps: [
-      '分别评估 Clarity、Deference、Depth、Craft 四项维度表现',
-      '指出当前页面破坏高级感的前 3 个结构性根因',
-      '给出最小改动却提升最大的重构顺序建议',
+      '确认产品语境、Design Thesis 与当前材料的可验证边界，不臆测无法测量的色值',
+      '依次完成 5 大透镜扫描，按 Critical / High / Medium / Low 输出 What / Why / Fix',
+      '明确列出 What Works（值得保留的亮点），好设计给简短精准评审，绝不过度挑刺',
     ],
-    beforeOutcome: '局部调了颜色但整体页面依然显得拥挤杂乱',
-    afterOutcome: '直击布局节奏与主次失衡的根因，重构一步到位',
+    beforeOutcome: '局部调了颜色但整体流程别扭，或 AI 为凑字数硬编 20 条吹毛求疵的意见',
+    afterOutcome: '直击流程与层级根因，保护已有好设计，给出最小改动最大收益的重构顺序',
+  },
+  {
+    id: 'craft',
+    command: '/cupertino craft',
+    phase: 'review',
+    phaseLabel: '诊断与审计',
+    title: '工作室主见与反模板化重构',
+    impeccableOrigin: '源自 Apple Craft Lens · Improvement Mode',
+    applePrinciple: 'Craft & Delight · 拒绝白板化',
+    summary: '在不破坏苹果秩序与无障碍底线的前提下，确立唯一产品记忆点，打破新一代 AI 模板味。',
+    promptExample: '/cupertino craft 这个页面太像通用白板模板了，结合摄影修图产品气质建立清晰主见',
+    steps: [
+      '提炼产品一句话 Design Thesis，排查米黄衬线陶土红/暗黑荧光绿/伪 01-02-03 等新模板套路',
+      '为页面规划 1 个源自产品本身的 Signature Element（唯一记忆点），其余区域克制退后',
+      '执行反默认自检：换一个品类该方案就不应成立，同时保留原生控件习惯与无障碍底线',
+    ],
+    beforeOutcome: '虽然去掉了紫蓝霓虹，但变成毫无记忆点、换个 Logo 谁都能用的无聊白板',
+    afterOutcome: '既克制顺手像原生苹果软件，又有过目不忘的产品专属质感与主见',
   },
   {
     id: 'polish',
@@ -238,7 +274,7 @@ export interface AntiSlopRule {
   id: string;
   code: string;
   severity: 'P0' | 'P1' | 'P2';
-  category: 'geometry' | 'color' | 'typography' | 'chrome' | 'motion';
+  category: 'geometry' | 'color' | 'typography' | 'chrome' | 'motion' | 'interaction';
   categoryLabel: string;
   title: string;
   whyItMatters: string;
@@ -631,8 +667,140 @@ export const ANTI_SLOP_RULES: AntiSlopRule[] = [
     category: 'motion',
     categoryLabel: '动效与交互',
     title: '清除公关废话文案与滥用 ✨ 表情，改用平实动词',
-    whyItMatters: '"赋能 / 无缝 / 颠覆性 / 下一代 ✨" 是最响亮的 AI 身份警报。苹果文案永远简短、诚实、直指动作结果。',
+    whyItMatters: '“赋能 / 无缝 / 颠覆性 / 下一代 ✨” 是最响亮的 AI 身份警报。苹果文案永远简短、诚实、直指动作结果，且全流程保持同一动词。',
     badCode: `<button>立即无缝赋能您的下一代智能体验 ✨</button>`,
     goodCode: `<button>下载 Skill 包</button>`,
+  },
+
+  // F. Liquid Glass, Interaction Forgiveness & Anti-Template Craft (I01-I08)
+  {
+    id: 'rule-i01',
+    code: 'I01',
+    severity: 'P0',
+    category: 'interaction',
+    categoryLabel: '液态玻璃与交互',
+    title: '严禁将 Liquid Glass / 毛玻璃放在内容层或玻璃套玻璃',
+    whyItMatters: 'Apple 2025+ HIG 严格划分内容层与功能层：玻璃只属于浮于内容之上的顶栏、侧栏、底栏与 Sheet，放到内容卡片或列表行上会彻底破坏层次与可读性。',
+    badCode: `<div className="backdrop-blur-xl bg-white/30 rounded-2xl p-5">
+  <div className="backdrop-blur-md bg-white/40 rounded-xl p-4">列表内容</div>
+</div>`,
+    goodCode: `{/* 功能浮层使用 Liquid Glass，下方内容卡片保持干净实色表面 */}
+<header className="apple-liquid-glass-regular sticky top-0 z-40">顶栏</header>
+<section className="rounded-[16px] bg-white dark:bg-[#161618] p-5">列表内容</section>`,
+  },
+  {
+    id: 'rule-i02',
+    code: 'I02',
+    severity: 'P0',
+    category: 'interaction',
+    categoryLabel: '液态玻璃与交互',
+    title: '必须响应降低透明度与增强对比度无障碍降级',
+    whyItMatters: '只处理 prefers-reduced-motion 不够。开启系统“降低透明度”或“增强对比度”时，半透明玻璃必须平滑回退为实色表面与清晰边线。',
+    badCode: `.glass-bar {
+  background: rgba(255, 255, 255, 0.55);
+  backdrop-filter: blur(24px);
+}`,
+    goodCode: `@media (prefers-reduced-transparency: reduce) {
+  .glass-bar {
+    background: var(--surface-elevated);
+    backdrop-filter: none;
+    border-color: var(--separator-strong);
+  }
+}`,
+  },
+  {
+    id: 'rule-i03',
+    code: 'I03',
+    severity: 'P1',
+    category: 'interaction',
+    categoryLabel: '液态玻璃与交互',
+    title: '禁止按硬编码设备宽度写死布局（基于可用空间自适应）',
+    whyItMatters: '写死 390px 屏幕宽或按设备类型硬分支会在分屏、平板、折叠屏或窗口缩放时瞬间错乱；始终依赖流式网格、容器查询或 Size Classes。',
+    badCode: `const isPhone = window.screen.width === 390;
+return <div className="w-[390px] fixed left-0">{/* 固定宽度 */}</div>;`,
+    goodCode: `<div className="@container w-full max-w-[1200px] mx-auto grid grid-cols-1 @md:grid-cols-2 gap-5">
+  {/* 跟随可用容器空间流式切换 */}
+</div>`,
+  },
+  {
+    id: 'rule-i04',
+    code: 'I04',
+    severity: 'P1',
+    category: 'interaction',
+    categoryLabel: '液态玻璃与交互',
+    title: '可撤销操作禁用确认弹窗（用 Undo 替代高频 Alert）',
+    whyItMatters: 'Apple 自 1992 HIG 便强调“高频弹窗意味着流程有缺陷”。归档、移除等可恢复操作应直接执行并给出 Undo 撤回条，确认框仅留给不可逆高危操作。',
+    badCode: `function handleArchive(id: string) {
+  if (window.confirm('确定要归档这条记录吗？')) archive(id);
+}`,
+    goodCode: `function handleArchive(id: string) {
+  archive(id);
+  showToast('已归档', { actionLabel: '撤销', onAction: () => restore(id) });
+}`,
+  },
+  {
+    id: 'rule-i05',
+    code: 'I05',
+    severity: 'P1',
+    category: 'interaction',
+    categoryLabel: '液态玻璃与交互',
+    title: '不可用命令应置灰而非突然隐藏（保持感知稳定性）',
+    whyItMatters: '突然把按钮或菜单项从布局中抽走会导致元素跳动并让用户怀疑功能消失；保持位置固定、降低透明度置灰并提示原因才符合桌面与移动直觉。',
+    badCode: `{canExport && <button onClick={exportFile}>导出报告</button>}`,
+    goodCode: `<button
+  type="button"
+  disabled={!canExport}
+  title={!canExport ? '请先选择至少 1 条记录' : undefined}
+  className="disabled:opacity-40 disabled:cursor-not-allowed"
+>
+  导出报告
+</button>`,
+  },
+  {
+    id: 'rule-i06',
+    code: 'I06',
+    severity: 'P1',
+    category: 'interaction',
+    categoryLabel: '液态玻璃与交互',
+    title: '警惕新一代“伪高级 AI 模板”与无顺序意义的 01/02/03 编号',
+    whyItMatters: '无产品依据的米黄高对比衬线+陶土红、暗黑荧光酸绿、零圆角满屏发丝线报纸分栏，以及给并列卡片强加 01/02/03 序号，都是换汤不换药的新 AI 模板味。',
+    badCode: `<div className="bg-[#F6F1E7] font-serif border border-black rounded-none">
+  <span className="text-[#C85A32]">01 // 我们的核心优势</span>
+</div>`,
+    goodCode: `{/* 仅在真实步骤流程使用序号；其余区域依据产品材质与任务自然表达 */}
+<section className="rounded-[20px] bg-white dark:bg-[#161618] p-7">
+  <h3 className="text-[18px] font-semibold">核心能力</h3>
+</section>`,
+  },
+  {
+    id: 'rule-i07',
+    code: 'I07',
+    severity: 'P1',
+    category: 'interaction',
+    categoryLabel: '液态玻璃与交互',
+    title: '生成式 AI 交互必须透明披露、可微调、可撤回',
+    whyItMatters: '符合 Apple Responsibility 与 Agency 原则：用户必须知道内容由 AI 生成，能够随时停止、修改或回退，且任何不可逆外部操作前必须征得确认。',
+    badCode: `{/* AI 自动改写并直接发送，无预览、无停止、无撤回 */}
+<button onClick={() => aiRewriteAndSendEmail()}>AI 一键处理</button>`,
+    goodCode: `<div className="space-y-3">
+  <p className="text-[12.5px] text-black/50 dark:text-white/50">AI 草稿 · 发送前请核对关键信息</p>
+  <div className="flex gap-2">
+    <button onClick={confirmSend}>确认发送</button>
+    <button onClick={revertDraft}>恢复原稿</button>
+  </div>
+</div>`,
+  },
+  {
+    id: 'rule-i08',
+    code: 'I08',
+    severity: 'P2',
+    category: 'interaction',
+    categoryLabel: '液态玻璃与交互',
+    title: '表单与数据录入优先“选择而非打字”并支持动态校验',
+    whyItMatters: '遵循 Apple 平衡输入与回报原则：用分段控件、选择器与合理默认值降低输入负担，并在失焦或输入时就地内联提示修复方法。',
+    badCode: `<input placeholder="请输入周期（如：按月/按年）" />
+{/* 全部等点提交后再弹 alert("表单格式错误") */}`,
+    goodCode: `<SegmentedControl options={['按月结算', '按年结算']} value={cycle} onChange={setCycle} />
+{error && <p role="alert" className="text-[13px] text-[#D70015]">{error}</p>}`,
   },
 ];

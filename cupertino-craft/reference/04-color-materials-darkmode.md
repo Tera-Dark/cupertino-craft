@@ -82,3 +82,5 @@ Apple 毛玻璃之所以通透而非脏灰，核心在于 **`saturate(180%)` 提
 ```
 
 > **暗色模式对应背景**：分别改为 `rgba(28, 28, 30, 0.42 / 0.60 / 0.74 / 0.86)`，边框统一为 `1px solid rgba(255, 255, 255, 0.12)`。
+
+> **重要分层边界（Standard Materials vs Liquid Glass）**：以上四档标准 Vibrancy 适用于普通半透明容器与内容层柔和分层；若要实现 Apple 2025+ 的 **Liquid Glass（液态玻璃）** 浮动控制层（顶栏、侧栏、底部栏、悬浮操作条）与完整无障碍降级三件套（`prefers-reduced-transparency` / `prefers-contrast: more` / `prefers-reduced-motion`），请直接查阅专项手册 `reference/07-liquid-glass-and-layers.md`。

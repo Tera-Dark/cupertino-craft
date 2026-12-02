@@ -115,3 +115,24 @@
     scroll-behavior: auto !important;
   }
 }
+
+@media (prefers-reduced-transparency: reduce) {
+  .vibrancy-header {
+    background-color: var(--cc-surface);
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+}
+
+@media (prefers-contrast: more) {
+  :root {
+    --cc-ink-secondary: rgba(29, 29, 31, 0.84);
+    --cc-separator: rgba(0, 0, 0, 0.24);
+    --cc-separator-strong: rgba(0, 0, 0, 0.38);
+  }
+  .dark {
+    --cc-ink-secondary: rgba(245, 245, 247, 0.86);
+    --cc-separator: rgba(255, 255, 255, 0.28);
+    --cc-separator-strong: rgba(255, 255, 255, 0.42);
+  }
+}

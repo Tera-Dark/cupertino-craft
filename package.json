@@ -1,8 +1,8 @@
 {
   "name": "cupertino-craft",
   "private": true,
-  "version": "1.0.0",
-  "description": "Apple HIG design philosophy & anti-AI-slop Agent Skill with interactive specification workbench",
+  "version": "2.0.0",
+  "description": "Apple 2026 HIG, Liquid Glass, five-lens review & anti-AI-slop Agent Skill with interactive specification workbench",
   "license": "MIT",
   "type": "module",
   "scripts": {
@@ -30,7 +30,6 @@
     "@types/react": "^19.3.0",
     "@types/react-dom": "^19.3.0",
     "autoprefixer": "^10.4.21",
-    "esbuild": "^0.25.0",
     "tailwindcss": "^4.3.3",
     "tsx": "^4.21.0",
     "typescript": "^7.0.2",

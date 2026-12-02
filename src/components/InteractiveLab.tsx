@@ -8,42 +8,42 @@ type LabTab = 'compare' | 'geometry' | 'materials' | 'spring';
 const LAB_TABS: { key: LabTab; label: string }[] = [
   { key: 'compare', label: 'AI Slop vs 苹果味' },
   { key: 'geometry', label: '同心圆角数学' },
-  { key: 'materials', label: 'Vibrancy 材质台' },
+  { key: 'materials', label: 'Liquid Glass 材质台' },
   { key: 'spring', label: 'WWDC 弹簧物理' },
 ];
 
 const VIBRANCY_TIERS = [
   {
-    id: 'ultrathin',
-    name: 'UltraThin',
-    cn: '极薄毛玻璃',
+    id: 'liquid-clear',
+    name: 'Liquid Clear',
+    cn: '清透液态玻璃',
     blur: 14,
-    lightBg: 'rgba(255, 255, 255, 0.36)',
-    darkBg: 'rgba(28, 28, 30, 0.36)',
-    usage: '悬浮媒体角标、播放器轻浮控制条',
+    lightBg: 'rgba(255, 255, 255, 0.34)',
+    darkBg: 'rgba(28, 28, 30, 0.34)',
+    usage: '仅用于照片/视频等富媒体上方的浮动控制条（亮图需配约 35% 暗遮罩）',
+  },
+  {
+    id: 'liquid-regular',
+    name: 'Liquid Regular',
+    cn: '标准液态玻璃',
+    blur: 26,
+    lightBg: 'rgba(255, 255, 255, 0.72)',
+    darkBg: 'rgba(28, 28, 30, 0.70)',
+    usage: '顶栏、侧栏、底栏与 Popover 等浮动功能层（严禁用于内容卡片）',
   },
   {
     id: 'thin',
-    name: 'Thin',
-    cn: '轻薄毛玻璃',
+    name: 'Standard Thin',
+    cn: '轻薄标准材质',
     blur: 20,
     lightBg: 'rgba(255, 255, 255, 0.58)',
     darkBg: 'rgba(28, 28, 30, 0.56)',
-    usage: '吸顶导航栏、工具栏背景',
-  },
-  {
-    id: 'regular',
-    name: 'Regular',
-    cn: '标准毛玻璃',
-    blur: 26,
-    lightBg: 'rgba(255, 255, 255, 0.76)',
-    darkBg: 'rgba(28, 28, 30, 0.74)',
-    usage: 'macOS 侧栏、下拉菜单 Popover（最常用）',
+    usage: '轻量悬浮工具条、辅助信息浮层',
   },
   {
     id: 'thick',
-    name: 'Thick',
-    cn: '厚重毛玻璃',
+    name: 'Standard Thick',
+    cn: '厚重标准材质',
     blur: 32,
     lightBg: 'rgba(255, 255, 255, 0.88)',
     darkBg: 'rgba(34, 34, 38, 0.88)',
@@ -94,11 +94,12 @@ export function InteractiveLab() {
   const innerRadius = Math.max(0, outerRadius - padding);
   const [copiedRadius, setCopiedRadius] = useState(false);
 
-  // Tab 3: Vibrancy Materials
+  // Tab 3: Vibrancy & Liquid Glass Materials
   const [materialTier, setMaterialTier] =
-    useState<(typeof VIBRANCY_TIERS)[number]['id']>('regular');
+    useState<(typeof VIBRANCY_TIERS)[number]['id']>('liquid-regular');
   const [glassTone, setGlassTone] = useState<'light' | 'dark'>('light');
   const [useSaturate, setUseSaturate] = useState<boolean>(true);
+  const [reduceTransparency, setReduceTransparency] = useState<boolean>(false);
   const [bgImgError, setBgImgError] = useState(false);
   const [copiedGlass, setCopiedGlass] = useState(false);
 
@@ -107,17 +108,27 @@ export function InteractiveLab() {
   const [selectedSpring, setSelectedSpring] = useState<string>('snappy');
 
   const activeMaterial =
-    VIBRANCY_TIERS.find((t) => t.id === materialTier) ?? VIBRANCY_TIERS[2];
+    VIBRANCY_TIERS.find((t) => t.id === materialTier) ?? VIBRANCY_TIERS[1];
 
-  const materialCss = `background: ${
-    glassTone === 'light' ? activeMaterial.lightBg : activeMaterial.darkBg
-  };\nbackdrop-filter: ${
-    useSaturate ? 'saturate(180%) ' : ''
-  }blur(${activeMaterial.blur}px);\nborder: 1px solid ${
-    glassTone === 'light'
-      ? 'rgba(255, 255, 255, 0.52)'
-      : 'rgba(255, 255, 255, 0.14)'
-  };`;
+  const materialCss = reduceTransparency
+    ? `/* prefers-reduced-transparency: reduce 实色回退 */\nbackground: ${
+        glassTone === 'light' ? '#FFFFFF' : '#2C2C2E'
+      };\nbackdrop-filter: none;\nborder: 1px solid ${
+        glassTone === 'light'
+          ? 'rgba(0, 0, 0, 0.14)'
+          : 'rgba(255, 255, 255, 0.18)'
+      };`
+    : `background: ${
+        glassTone === 'light' ? activeMaterial.lightBg : activeMaterial.darkBg
+      };\nbackdrop-filter: ${
+        useSaturate ? 'saturate(180%) ' : ''
+      }blur(${activeMaterial.blur}px);\nborder: 1px solid ${
+        glassTone === 'light'
+          ? 'rgba(255, 255, 255, 0.52)'
+          : 'rgba(255, 255, 255, 0.14)'
+      };\n\n@media (prefers-reduced-transparency: reduce) {\n  background: ${
+        glassTone === 'light' ? '#FFFFFF' : '#2C2C2E'
+      };\n  backdrop-filter: none;\n}`;
 
   const copyRadiusSnippet = async () => {
     const code = `<div style={{ borderRadius: '${outerRadius}px', padding: '${padding}px' }}>\n  <div style={{ borderRadius: '${innerRadius}px' }} />\n</div>`;
@@ -555,10 +566,10 @@ export function InteractiveLab() {
           <div className="lg:col-span-5 rounded-[22px] bg-white dark:bg-[#161618] p-6 ring-1 ring-black/[0.06] dark:ring-white/[0.08] space-y-5">
             <div>
               <h2 className="text-[18px] font-semibold text-[#1D1D1F] dark:text-[#F5F5F7]">
-                Vibrancy 毛玻璃四档调校
+                Liquid Glass 与 Vibrancy 材质调校
               </h2>
               <p className="mt-1 text-[13.5px] text-black/58 dark:text-white/60">
-                关闭下方的 <span className="font-mono text-[12.5px]">saturate(180%)</span> 开关，立刻观察普通 Web 脏灰磨砂与 Apple 通透毛玻璃的区别。
+                玻璃仅用于浮动功能层（严禁用于内容卡片或玻璃套玻璃）。尝试切换 <span className="font-mono text-[12.5px]">saturate(180%)</span> 与无障碍降透明度回退。
               </p>
             </div>
 
@@ -624,14 +635,42 @@ export function InteractiveLab() {
                 role="switch"
                 aria-label="切换色彩提纯 saturate(180%)"
                 aria-checked={useSaturate}
+                disabled={reduceTransparency}
                 onClick={() => setUseSaturate((v) => !v)}
-                className={`relative h-7 w-12 rounded-full transition-colors ${
+                className={`relative h-7 w-12 rounded-full transition-colors disabled:opacity-40 ${
                   useSaturate ? 'bg-[#34C759]' : 'bg-black/15 dark:bg-white/20'
                 }`}
               >
                 <span
                   className={`block h-6 w-6 rounded-full bg-white shadow transition-transform ${
                     useSaturate ? 'translate-x-[22px]' : 'translate-x-[2px]'
+                  }`}
+                />
+              </button>
+            </div>
+
+            <div className="flex items-center justify-between">
+              <div>
+                <div className="text-[13.5px] font-medium text-[#1D1D1F] dark:text-[#F5F5F7]">
+                  模拟降低透明度降级
+                </div>
+                <div className="text-[12px] text-black/48 dark:text-white/48">
+                  prefers-reduced-transparency 回退实色表面
+                </div>
+              </div>
+              <button
+                type="button"
+                role="switch"
+                aria-label="切换降低透明度无障碍降级模拟"
+                aria-checked={reduceTransparency}
+                onClick={() => setReduceTransparency((v) => !v)}
+                className={`relative h-7 w-12 rounded-full transition-colors ${
+                  reduceTransparency ? 'bg-[#0071E3] dark:bg-[#0A84FF]' : 'bg-black/15 dark:bg-white/20'
+                }`}
+              >
+                <span
+                  className={`block h-6 w-6 rounded-full bg-white shadow transition-transform ${
+                    reduceTransparency ? 'translate-x-[22px]' : 'translate-x-[2px]'
                   }`}
                 />
               </button>
@@ -684,18 +723,28 @@ export function InteractiveLab() {
             <div
               className="relative z-10 w-full max-w-[380px] rounded-[20px] p-6 shadow-[0_20px_50px_rgba(0,0,0,0.28)] transition-all duration-200"
               style={{
-                backgroundColor:
-                  glassTone === 'light'
+                backgroundColor: reduceTransparency
+                  ? glassTone === 'light'
+                    ? '#FFFFFF'
+                    : '#2C2C2E'
+                  : glassTone === 'light'
                     ? activeMaterial.lightBg
                     : activeMaterial.darkBg,
-                backdropFilter: `${useSaturate ? 'saturate(180%) ' : ''}blur(${
-                  activeMaterial.blur
-                }px)`,
-                WebkitBackdropFilter: `${
-                  useSaturate ? 'saturate(180%) ' : ''
-                }blur(${activeMaterial.blur}px)`,
-                border:
-                  glassTone === 'light'
+                backdropFilter: reduceTransparency
+                  ? 'none'
+                  : `${useSaturate ? 'saturate(180%) ' : ''}blur(${
+                      activeMaterial.blur
+                    }px)`,
+                WebkitBackdropFilter: reduceTransparency
+                  ? 'none'
+                  : `${useSaturate ? 'saturate(180%) ' : ''}blur(${
+                      activeMaterial.blur
+                    }px)`,
+                border: reduceTransparency
+                  ? glassTone === 'light'
+                    ? '1px solid rgba(0, 0, 0, 0.14)'
+                    : '1px solid rgba(255, 255, 255, 0.22)'
+                  : glassTone === 'light'
                     ? '1px solid rgba(255, 255, 255, 0.55)'
                     : '1px solid rgba(255, 255, 255, 0.16)',
               }}
@@ -705,7 +754,9 @@ export function InteractiveLab() {
                   glassTone === 'light' ? 'text-black/55' : 'text-white/60'
                 }`}
               >
-                Material · {activeMaterial.name} · blur({activeMaterial.blur}px)
+                {reduceTransparency
+                  ? 'Reduced Transparency · 实色高对比回退'
+                  : `Functional Layer · ${activeMaterial.name} · blur(${activeMaterial.blur}px)`}
               </div>
               <h3
                 className={`mt-1.5 text-[20px] font-semibold tracking-[-0.02em] ${
@@ -719,7 +770,7 @@ export function InteractiveLab() {
                   glassTone === 'light' ? 'text-black/72' : 'text-white/75'
                 }`}
               >
-                适用场景：{activeMaterial.usage}。背景光波透过玻璃时保留柔和色彩与空间方位感，文字依然清晰锐利。
+                适用场景：{activeMaterial.usage}。背景光波透过功能浮层时保留柔和色彩与空间方位感，文字依然清晰锐利。
               </p>
               <div
                 className={`mt-5 pt-3.5 border-t flex items-center justify-between text-[12.5px] ${
@@ -728,8 +779,14 @@ export function InteractiveLab() {
                     : 'border-white/12 text-white/60'
                 }`}
               >
-                <span>色彩提纯：{useSaturate ? '开启 (180%)' : '关闭 (发灰)'}</span>
-                <span className="font-mono tabular-nums">1px 反射边</span>
+                <span>
+                  {reduceTransparency
+                    ? '模式：实色降级'
+                    : `色彩提纯：${useSaturate ? '开启 (180%)' : '关闭 (发灰)'}`}
+                </span>
+                <span className="font-mono tabular-nums">
+                  {reduceTransparency ? '1px 清晰边框' : '1px 反射边'}
+                </span>
               </div>
             </div>
           </div>
