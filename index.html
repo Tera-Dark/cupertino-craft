@@ -13,6 +13,16 @@
       name="description"
       content="融合 OpenAI Codex 工程骨架与 Apple HIG 两层材质、双人格评审及 WCAG 2.1 对比度门禁的开源前端设计 Skill 与交互参考标杆。"
     />
+    <script>
+      try {
+        var t = localStorage.getItem('cx-theme');
+        if (t === 'light' || t === 'dark' || t === 'oled') {
+          document.documentElement.setAttribute('data-cx-theme', t);
+        }
+        var p = localStorage.getItem('cx-pack');
+        if (p) document.documentElement.setAttribute('data-cx-pack', p);
+      } catch (e) {}
+    </script>
   </head>
   <body>
     <div id="root"></div>

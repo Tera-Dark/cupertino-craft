@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { Check, Play, RotateCcw, ShieldCheck, XCircle } from 'lucide-react';
 import {
   POLISH_PACKS,
@@ -35,6 +35,23 @@ export function ShowcaseStage({ activePackId, onSelectPack, onNotify }: Showcase
   const [movedRight, setMovedRight] = useState(false);
   const [speedPreset, setSpeedPreset] = useState<'micro' | 'overlay' | 'reveal'>('micro');
   const [pressCount, setPressCount] = useState(0);
+  const trackRef = useRef<HTMLDivElement | null>(null);
+  const [travelPx, setTravelPx] = useState(180);
+
+  useEffect(() => {
+    if (tab !== 'motion') return;
+    const node = trackRef.current;
+    if (!node) return;
+    const updateTravel = () => {
+      // Track padding is 4px each side (8px total), pill width is 96px (w-24)
+      setTravelPx(Math.max(40, node.clientWidth - 96 - 8));
+    };
+    updateTravel();
+    if (typeof ResizeObserver === 'undefined') return;
+    const ro = new ResizeObserver(updateTravel);
+    ro.observe(node);
+    return () => ro.disconnect();
+  }, [tab]);
 
   // Typography demo state
   const [typoMode, setTypoMode] = useState<'crafted' | 'raw'>('crafted');
@@ -140,11 +157,11 @@ export function ShowcaseStage({ activePackId, onSelectPack, onNotify }: Showcase
                     </span>
                     <span className="cx-code text-[11px] text-[var(--cx-diff-add-fg)]">推荐</span>
                   </div>
-                  <div className="relative h-10 rounded-full bg-[var(--cx-tray)] p-1 overflow-hidden">
+                  <div ref={trackRef} className="relative h-10 rounded-full bg-[var(--cx-tray)] p-1 overflow-hidden">
                     <div
                       className="cx-demo-spring flex h-8 w-24 items-center justify-center rounded-full bg-[var(--cx-action-bg)] text-[11.5px] font-medium text-[var(--cx-action-fg)]"
                       style={{
-                        transform: movedRight ? 'translateX(calc(100% + 72px))' : 'translateX(0)',
+                        transform: movedRight ? `translateX(${travelPx}px)` : 'translateX(0px)',
                       }}
                     >
                       Spring
@@ -164,7 +181,7 @@ export function ShowcaseStage({ activePackId, onSelectPack, onNotify }: Showcase
                     <div
                       className="cx-demo-linear flex h-8 w-24 items-center justify-center rounded-full border border-[var(--cx-border-strong)] bg-[var(--cx-surface)] text-[11.5px] text-[var(--cx-muted)]"
                       style={{
-                        transform: movedRight ? 'translateX(calc(100% + 72px))' : 'translateX(0)',
+                        transform: movedRight ? `translateX(${travelPx}px)` : 'translateX(0px)',
                       }}
                     >
                       Linear

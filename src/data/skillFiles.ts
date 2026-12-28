@@ -374,9 +374,9 @@ const TOKENS_CSS = `/* Cupertino Craft v5.1 — Universal Codex × Apple Fusion 
   --cx-composer-shadow: 0 2px 6px rgba(0, 0, 0, 0.04), 0 12px 32px rgba(0, 0, 0, 0.07);
   --cx-shadow-elevated: 0 18px 48px rgba(0, 0, 0, 0.14), 0 2px 8px rgba(0, 0, 0, 0.06);
 
-  --cx-glass-bg: rgba(252, 252, 254, 0.80);
+  --cx-glass-bg: rgba(252, 252, 254, 0.92);
   --cx-glass-solid: #FFFFFF;
-  --cx-glass-rim: rgba(255, 255, 255, 0.85);
+  --cx-glass-rim: rgba(255, 255, 255, 0.92);
   --cx-glass-blur: saturate(180%) blur(20px);
 
   --cx-hit-desktop: 36px;
@@ -420,9 +420,9 @@ const TOKENS_CSS = `/* Cupertino Craft v5.1 — Universal Codex × Apple Fusion 
   --cx-composer-shadow: 0 4px 14px rgba(0, 0, 0, 0.35), 0 16px 40px rgba(0, 0, 0, 0.42);
   --cx-shadow-elevated: 0 22px 56px rgba(0, 0, 0, 0.56);
 
-  --cx-glass-bg: rgba(34, 34, 38, 0.78);
+  --cx-glass-bg: rgba(30, 30, 34, 0.92);
   --cx-glass-solid: #202024;
-  --cx-glass-rim: rgba(255, 255, 255, 0.14);
+  --cx-glass-rim: rgba(255, 255, 255, 0.16);
 }
 
 [data-cx-theme="oled"] {
@@ -439,7 +439,7 @@ const TOKENS_CSS = `/* Cupertino Craft v5.1 — Universal Codex × Apple Fusion 
   --cx-subtle: #8E8E93;
   --cx-action-bg: #FFFFFF;
   --cx-action-fg: #000000;
-  --cx-glass-bg: rgba(18, 18, 22, 0.84);
+  --cx-glass-bg: rgba(16, 16, 20, 0.94);
   --cx-glass-solid: #121215;
 }
 

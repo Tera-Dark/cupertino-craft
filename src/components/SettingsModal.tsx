@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { Check, Copy, X } from 'lucide-react';
 import { POLISH_PACKS, type PolishPack } from '../data/codexWorkspaceData';
 import { copyToClipboard } from '../utils/clipboard';
@@ -25,6 +25,15 @@ export function SettingsModal({
 }: SettingsModalProps) {
   const [importDraft, setImportDraft] = useState('');
   const [copiedStr, setCopiedStr] = useState(false);
+
+  useEffect(() => {
+    if (!open) return;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    return () => {
+      document.body.style.overflow = prevOverflow;
+    };
+  }, [open]);
 
   if (!open) return null;
 

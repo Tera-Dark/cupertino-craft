@@ -121,8 +121,24 @@ function BrandGlyph() {
 }
 
 export default function App() {
-  const [theme, setTheme] = useState<ThemeMode>('light');
-  const [activePackId, setActivePackId] = useState<string>(POLISH_PACKS[0].id);
+  const [theme, setTheme] = useState<ThemeMode>(() => {
+    try {
+      const saved = window.localStorage.getItem('cx-theme');
+      if (saved === 'light' || saved === 'dark' || saved === 'oled') return saved;
+    } catch {
+      // Ignore storage access errors in restricted sandboxes
+    }
+    return 'light';
+  });
+  const [activePackId, setActivePackId] = useState<string>(() => {
+    try {
+      const saved = window.localStorage.getItem('cx-pack');
+      if (saved && POLISH_PACKS.some((p) => p.id === saved)) return saved;
+    } catch {
+      // Ignore storage access errors
+    }
+    return POLISH_PACKS[0].id;
+  });
   const [settingsOpen, setSettingsOpen] = useState(false);
 
   const [selectedCmdId, setSelectedCmdId] = useState<string>(CRAFT_COMMANDS[0].id);
@@ -169,11 +185,21 @@ export default function App() {
 
   useEffect(() => {
     document.documentElement.setAttribute('data-cx-theme', theme);
+    try {
+      window.localStorage.setItem('cx-theme', theme);
+    } catch {
+      // Ignore storage errors
+    }
   }, [theme]);
 
   useEffect(() => {
     const root = document.documentElement;
     root.setAttribute('data-cx-pack', activePack.id);
+    try {
+      window.localStorage.setItem('cx-pack', activePack.id);
+    } catch {
+      // Ignore storage errors
+    }
     for (const key of OVERRIDE_KEYS) {
       root.style.removeProperty(key);
     }
@@ -261,7 +287,7 @@ export default function App() {
           >
             <BrandGlyph />
             <span>Cupertino Craft</span>
-            <span className="cx-code rounded-full border border-[var(--cx-border)] bg-[var(--cx-tray)] px-2 py-0.5 text-[11px] font-medium text-[var(--cx-muted)]">
+            <span className="cx-code hidden sm:inline-flex rounded-full border border-[var(--cx-border)] bg-[var(--cx-tray)] px-2 py-0.5 text-[11px] font-medium text-[var(--cx-muted)]">
               v5.1
             </span>
           </a>
@@ -302,10 +328,11 @@ export default function App() {
             <button
               type="button"
               onClick={() => setSettingsOpen(true)}
-              className="cx-pressable hidden sm:inline-flex h-8 items-center gap-1.5 rounded-full border border-[var(--cx-border)] bg-[var(--cx-surface)] px-3 text-[12px] font-medium text-[var(--cx-muted)] hover:text-[var(--cx-fg)] whitespace-nowrap"
+              aria-label="切换热插拔皮肤"
+              className="cx-pressable inline-flex h-8 items-center gap-1.5 rounded-full border border-[var(--cx-border)] bg-[var(--cx-surface)] px-2.5 sm:px-3 text-[12px] font-medium text-[var(--cx-muted)] hover:text-[var(--cx-fg)] whitespace-nowrap"
             >
               <SlidersHorizontal className="h-3.5 w-3.5" strokeWidth={1.75} />
-              <span>{activePack.shortName}</span>
+              <span className="hidden sm:inline">{activePack.shortName}</span>
             </button>
 
             <button
@@ -314,7 +341,9 @@ export default function App() {
               className="cx-pressable inline-flex h-8 items-center gap-1.5 rounded-full bg-[var(--cx-action-bg)] px-3.5 text-[12px] font-medium text-[var(--cx-action-fg)] hover:opacity-90 whitespace-nowrap"
             >
               <Download className="h-3.5 w-3.5" strokeWidth={1.9} />
-              <span>下载 Skill</span>
+              <span>
+                下载<span className="hidden sm:inline"> Skill</span>
+              </span>
             </button>
           </div>
         </div>
@@ -856,8 +885,8 @@ export default function App() {
               />
             </div>
 
-            <div className="grid grid-cols-1 lg:grid-cols-[284px_1fr] h-[560px] overflow-hidden rounded-[var(--cx-radius-canvas)] border border-[var(--cx-border)] bg-[var(--cx-canvas)] shadow-[var(--cx-canvas-shadow)]">
-              <div className="overflow-y-auto cx-scroll border-b lg:border-b-0 lg:border-r border-[var(--cx-border)] bg-[var(--cx-tray)] p-3 space-y-1">
+            <div className="grid grid-cols-1 lg:grid-cols-[284px_1fr] lg:h-[580px] overflow-hidden rounded-[var(--cx-radius-canvas)] border border-[var(--cx-border)] bg-[var(--cx-canvas)] shadow-[var(--cx-canvas-shadow)]">
+              <div className="max-h-[220px] lg:max-h-none overflow-y-auto cx-scroll border-b lg:border-b-0 lg:border-r border-[var(--cx-border)] bg-[var(--cx-tray)] p-3 space-y-1">
                 {filteredSkills.map((file) => {
                   const active = file.id === selectedSkill.id;
                   return (
@@ -882,7 +911,7 @@ export default function App() {
                 })}
               </div>
 
-              <div className="flex flex-col min-h-0 min-w-0 bg-[var(--cx-canvas)]">
+              <div className="flex h-[460px] lg:h-auto flex-col min-h-0 min-w-0 bg-[var(--cx-canvas)]">
                 <div className="flex shrink-0 items-center justify-between gap-2 border-b border-[var(--cx-border)] px-5 py-3">
                   <div className="min-w-0">
                     <div className="cx-code truncate text-[12.5px] font-semibold text-[var(--cx-fg)]">

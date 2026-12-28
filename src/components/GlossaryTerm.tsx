@@ -1,4 +1,4 @@
-import React, { useCallback, useEffect, useRef, useState } from 'react';
+import React, { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { X } from 'lucide-react';
 import { GLOSSARY } from '../data/glossaryData';
@@ -26,17 +26,22 @@ export function GlossaryTerm({ id, children }: GlossaryTermProps) {
     if (!el) return;
     const rect = el.getBoundingClientRect();
     const cardWidth = Math.min(312, window.innerWidth - 32);
-    const estimatedHeight = 196;
+    const actualHeight = popoverRef.current?.offsetHeight || 210;
     const spaceBelow = window.innerHeight - rect.bottom;
     const placement: 'bottom' | 'top' =
-      spaceBelow < estimatedHeight + 18 && rect.top > estimatedHeight + 18 ? 'top' : 'bottom';
+      spaceBelow < actualHeight + 18 && rect.top > actualHeight + 18 ? 'top' : 'bottom';
 
     const rawLeft = rect.left + rect.width / 2 - cardWidth / 2;
     const clampedLeft = Math.max(16, Math.min(rawLeft, window.innerWidth - cardWidth - 16));
-    const top = placement === 'bottom' ? rect.bottom + 10 : rect.top - estimatedHeight - 10;
+    const rawTop = placement === 'bottom' ? rect.bottom + 10 : rect.top - actualHeight - 10;
+    const clampedTop = Math.max(12, Math.min(rawTop, window.innerHeight - actualHeight - 12));
 
-    setCoords({ top, left: clampedLeft, placement });
+    setCoords({ top: clampedTop, left: clampedLeft, placement });
   }, []);
+
+  useLayoutEffect(() => {
+    if (open) updatePosition();
+  }, [open, updatePosition]);
 
   useEffect(() => {
     if (!open) return;

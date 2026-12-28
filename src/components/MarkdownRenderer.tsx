@@ -40,7 +40,7 @@ function renderInline(text: string): React.ReactNode[] {
             href={lm[2]}
             target="_blank"
             rel="noopener noreferrer"
-            className="underline decoration-[var(--cx-border-strong)] underline-offset-2 text-[var(--cx-fg)] hover:opacity-80"
+            className="underline decoration-[var(--cx-border-strong)] underline-offset-2 text-[var(--cx-accent)] hover:opacity-80"
           >
             {lm[1]}
           </a>
@@ -69,17 +69,17 @@ function CodeBlock({ code, lang }: { code: string; lang: string }) {
         <button
           type="button"
           onClick={handleCopy}
-          className="inline-flex items-center gap-1 rounded-[5px] px-2 py-0.5 text-[11.5px] text-[var(--cx-muted)] hover:bg-[var(--cx-hover)] hover:text-[var(--cx-fg)] transition-colors duration-100"
+          className="cx-pressable inline-flex items-center gap-1 rounded-[5px] px-2 py-0.5 text-[11.5px] text-[var(--cx-muted)] hover:bg-[var(--cx-hover)] hover:text-[var(--cx-fg)]"
         >
           {copied ? (
             <>
-              <Check className="h-3 w-3 text-[var(--cx-diff-add-fg)]" strokeWidth={1.75} />
-              <span>Copied</span>
+              <Check className="h-3 w-3 text-[var(--cx-diff-add-fg)]" strokeWidth={1.8} />
+              <span>已复制</span>
             </>
           ) : (
             <>
               <Copy className="h-3 w-3" strokeWidth={1.75} />
-              <span>Copy</span>
+              <span>复制</span>
             </>
           )}
         </button>

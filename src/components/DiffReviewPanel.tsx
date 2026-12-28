@@ -81,7 +81,7 @@ export function DiffReviewPanel({
           <button
             type="button"
             onClick={onDiscard}
-            className="flex-1 rounded-[7px] border border-[var(--cx-border)] bg-[var(--cx-surface)] px-2.5 py-1.5 text-[11.5px] text-[var(--cx-muted)] hover:text-[var(--cx-fg)] transition-colors duration-100 whitespace-nowrap"
+            className="cx-pressable flex-1 rounded-[7px] border border-[var(--cx-border)] bg-[var(--cx-surface)] px-2.5 py-1.5 text-[11.5px] text-[var(--cx-muted)] hover:text-[var(--cx-fg)] whitespace-nowrap"
           >
             丢弃
           </button>
@@ -89,7 +89,7 @@ export function DiffReviewPanel({
             type="button"
             disabled={committed || diffs.length === 0}
             onClick={onCommit}
-            className="flex-1 rounded-[7px] bg-[var(--cx-action-bg)] px-2.5 py-1.5 text-[11.5px] font-medium text-[var(--cx-action-fg)] disabled:opacity-40 transition-opacity duration-100"
+            className="cx-pressable flex-1 rounded-[7px] bg-[var(--cx-action-bg)] px-2.5 py-1.5 text-[11.5px] font-medium text-[var(--cx-action-fg)] disabled:opacity-40 whitespace-nowrap"
           >
             {committed ? '已提交' : '提交'}
           </button>
@@ -152,7 +152,7 @@ export function DiffReviewPanel({
                           value={commentDraft}
                           onChange={(e) => setCommentDraft(e.target.value)}
                           onKeyDown={(e) => {
-                            if (e.key === 'Enter') submitComment();
+                            if (e.key === 'Enter' && !e.nativeEvent.isComposing) submitComment();
                             if (e.key === 'Escape') setCommentTarget(null);
                           }}
                           placeholder={`批注 ${activeDiff.path}:${line.lineNo}，按回车提交...`}

@@ -40,7 +40,7 @@ export function CodexComposer({
           <button
             type="button"
             onClick={() => onChangeEnv(env === 'Local' ? 'Worktree' : 'Local')}
-            className="inline-flex items-center gap-1.5 rounded-[6px] px-1.5 py-0.5 hover:bg-[var(--cx-hover)] hover:text-[var(--cx-fg)] transition-colors duration-100 whitespace-nowrap"
+            className="cx-pressable inline-flex items-center gap-1.5 rounded-[6px] px-1.5 py-0.5 hover:bg-[var(--cx-hover)] hover:text-[var(--cx-fg)] whitespace-nowrap"
             title="点击切换本地目录与 Git Worktree 隔离环境"
           >
             <Laptop className="h-3.5 w-3.5 shrink-0" strokeWidth={1.65} />
@@ -50,7 +50,7 @@ export function CodexComposer({
           <button
             type="button"
             onClick={onCycleProject}
-            className="inline-flex items-center gap-1.5 rounded-[6px] px-1.5 py-0.5 hover:bg-[var(--cx-hover)] hover:text-[var(--cx-fg)] transition-colors duration-100 min-w-0"
+            className="cx-pressable inline-flex items-center gap-1.5 rounded-[6px] px-1.5 py-0.5 hover:bg-[var(--cx-hover)] hover:text-[var(--cx-fg)] min-w-0"
             title="点击切换工作区项目"
           >
             <Folder className="h-3.5 w-3.5 shrink-0" strokeWidth={1.65} />
@@ -72,7 +72,7 @@ export function CodexComposer({
           value={text}
           onChange={(e) => setText(e.target.value)}
           onKeyDown={(e) => {
-            if (e.key === 'Enter' && !e.shiftKey) {
+            if (e.key === 'Enter' && !e.shiftKey && !e.nativeEvent.isComposing) {
               e.preventDefault();
               submit();
             }
@@ -156,7 +156,7 @@ export function CodexComposer({
               disabled={!text.trim()}
               onClick={submit}
               aria-label="发送指令"
-              className="flex h-8 w-8 items-center justify-center rounded-full bg-[var(--cx-action-bg)] text-[var(--cx-action-fg)] disabled:opacity-25 transition-opacity duration-100"
+              className="cx-pressable flex h-8 w-8 items-center justify-center rounded-full bg-[var(--cx-action-bg)] text-[var(--cx-action-fg)] disabled:opacity-25"
             >
               <ArrowUp className="h-4 w-4" strokeWidth={2.1} />
             </button>
