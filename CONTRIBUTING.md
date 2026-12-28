@@ -1,28 +1,16 @@
-# 贡献指南 · Contributing to Cupertino Craft
+# 贡献指南 · Contributing
 
-欢迎一起打磨这套面向任意 AI 模型的 Apple 设计哲学 Skill！为了让规范保持高度可执行且零废话，提交 PR 前请遵循以下约定：
+欢迎一起完善 **Cupertino Craft v5.1（Universal Codex × Apple Fusion）** 通用前端设计基底 Skill 与公开产品介绍官网。
 
-## 1. 规则编写原则（最重要）
-- **量化优先于形容词**：不要写“圆角应该更柔和”、“间距要舒适”，请给出明确公式、像素阶梯或 CSS 数值（如 `r_inner = max(0, r_outer - padding)`、中文正文行高 `1.65`、正文对比度 `≥ 4.5:1`）。
-- **必须附带正反代码对比**：新增反 AI Slop / HIG 规则时，必须同时在 `src/data/commandsAndRules.ts` 与 `src/data/skillFiles.ts` 中补齐 `❌ AI 常见错法` 与 `✅ Cupertino Craft 规范写法`，并标注 P0 / P1 / P2 严重度。
-- **严控单文件长度**：保持 `SKILL.md` 精炼高密度（建议 ≤ 200 行），长篇细节放入 `reference/` 下按需路由加载。
+## 1. 架构底线
+- **两层材质铁律**：正文、表格、代码与 Diff 等内容层 100% 不透明；仅置顶导航栏、弹层、术语解析卡与顶部 HUD 允许 `.cx-chrome-glass`，且必须保留 `prefers-reduced-transparency` 降级。
+- **3 层人眼物理动效**：微触感 160ms / 浮层涌现 240ms / 阅读揭示 380ms，只动 `transform / opacity`，严禁 `transition-all` 与 `>= 600ms` 拖沓动画，强制保留 `prefers-reduced-motion` 降级。
+- **零侵入热插拔皮肤**：新增 Polish Pack 请基于 `cupertino-craft/templates/polish-pack.template.json`，全部亮/暗/OLED 语义色对须通过 `npm run contrast:check`（主文 ≥ 7.0:1，次文与信号色 ≥ 4.5:1）。
+- **单点真相原则**：`cupertino-craft/` 目录下的导出文件不要手动修改；请修改 `src/data/skillFiles.ts` 后通过命令重新生成。
 
-## 2. 单点真相同步（Single Source of Truth）
-所有 Skill 规范源内容维护在 `src/data/skillFiles.ts` 中，**切勿直接手动修改 `cupertino-craft/` 下的导出文件**。编辑完成后，运行同步脚本自动更新全部 20 份文件（含 `ALL-IN-ONE-PROMPT.md`）：
-
-```bash
-npm run export:skill
-```
-
-提交前请运行类型检查与构建确认无误：
+## 2. 提交前一键门禁
+修改 `src/data/skillFiles.ts` 或 `src/` 后，提交前必须运行并确保全绿通过：
 
 ```bash
-npm run lint
-npm run build
+npm run check
 ```
-
-## 3. 欢迎的贡献方向
-- 补充 **SwiftUI / UIKit / AppKit / Tauri / Flutter / React Native** 更深入的组件级正反代码范例
-- 扩展 **visionOS / watchOS** 空间与腕表平台专项实践手册
-- 补充可验证的反 AI Slop 与无障碍确定性规则（附 P0 / P1 / P2 分级）
-- 补充英文版独立 Skill 变体或实测不同模型（Claude / GPT / Gemini / DeepSeek）的对比案例

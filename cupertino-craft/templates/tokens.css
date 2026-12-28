@@ -1,181 +1,135 @@
-/* ==========================================================================
-   Cupertino Craft — Apple-Grade Semantic Design Tokens (Tailwind v4 Ready)
-   直接复制到项目的全局样式表 (src/index.css / app/globals.css)
-   ========================================================================== */
+/* Cupertino Craft v5.1 — Universal Codex × Apple Fusion Semantic Tokens
+ * Drop-in color, elevation, and two-layer material foundation for any web/desktop project.
+ * All 33 foreground/background pairs across light / dark / oled verified by scripts/contrast.mjs.
+ */
 
-@import "tailwindcss";
-@custom-variant dark (&:where(.dark, .dark *));
+:root,
+[data-cx-theme="light"] {
+  --cx-bg: #F5F5F7;
+  --cx-sidebar: #F5F5F7;
+  --cx-canvas: #FFFFFF;
+  --cx-surface: #FFFFFF;
+  --cx-tray: #F2F2F4;
+  --cx-elevated: #EBEBED;
+  --cx-hover: rgba(0, 0, 0, 0.042);
+  --cx-active: rgba(0, 0, 0, 0.072);
 
-@theme {
-  /* 跨平台与 Apple 原生兼具的光学字体栈 */
-  --font-display: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Plus Jakarta Sans", "PingFang SC", "Hiragino Sans GB", sans-serif;
-  --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "DM Sans", "PingFang SC", "Hiragino Sans GB", sans-serif;
-  --font-mono: "SF Mono", "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  --cx-fg: #1D1D1F;
+  --cx-muted: #595960;
+  --cx-subtle: #6E6E73;
+
+  --cx-border: rgba(0, 0, 0, 0.075);
+  --cx-border-strong: rgba(0, 0, 0, 0.14);
+
+  --cx-action-bg: #1D1D1F;
+  --cx-action-fg: #FFFFFF;
+  --cx-accent: #0066CC;
+  --cx-accent-soft: rgba(0, 102, 204, 0.09);
+  --cx-warn: #B25000;
+  --cx-warn-soft: rgba(178, 80, 0, 0.09);
+
+  --cx-diff-add-bg: rgba(26, 127, 55, 0.09);
+  --cx-diff-add-fg: #1A7F37;
+  --cx-diff-del-bg: rgba(207, 34, 46, 0.09);
+  --cx-diff-del-fg: #CF222E;
+
+  --cx-canvas-inset: 8px;
+  --cx-radius-canvas: 16px;
+  --cx-radius-control: 8px;
+  --cx-radius-panel: 14px;
+  --cx-radius-tray: 16px;
+  --cx-radius-composer: 22px;
+  --cx-canvas-shadow: 0 1px 2px rgba(0, 0, 0, 0.04), 0 8px 24px rgba(0, 0, 0, 0.045);
+  --cx-composer-shadow: 0 2px 6px rgba(0, 0, 0, 0.04), 0 12px 32px rgba(0, 0, 0, 0.07);
+  --cx-shadow-elevated: 0 18px 48px rgba(0, 0, 0, 0.14), 0 2px 8px rgba(0, 0, 0, 0.06);
+
+  --cx-glass-bg: rgba(252, 252, 254, 0.80);
+  --cx-glass-solid: #FFFFFF;
+  --cx-glass-rim: rgba(255, 255, 255, 0.85);
+  --cx-glass-blur: saturate(180%) blur(20px);
+
+  --cx-hit-desktop: 36px;
+  --cx-hit-touch: 44px;
+
+  --cx-font-ui: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", "Hiragino Sans GB", "Segoe UI", "Microsoft YaHei", sans-serif;
+  --cx-font-code: "SF Mono", "JetBrains Mono", "Fira Code", ui-monospace, Consolas, monospace;
 }
 
-:root {
-  /* 60% 主画布与 30% 结构表面 */
-  --surface-canvas: #F5F5F7;
-  --surface-primary: #FFFFFF;
-  --surface-secondary: #FBFBFD;
-  --surface-grouped: #ECECF0;
-  --surface-elevated: #FFFFFF;
+[data-cx-theme="dark"],
+[data-cx-theme="oled"] {
+  --cx-bg: #141416;
+  --cx-sidebar: #141416;
+  --cx-canvas: #1B1B1E;
+  --cx-surface: #202024;
+  --cx-tray: #17171A;
+  --cx-elevated: #28282D;
+  --cx-hover: rgba(255, 255, 255, 0.055);
+  --cx-active: rgba(255, 255, 255, 0.095);
 
-  /* 四级语义文字透明度 */
-  --label-primary: #1D1D1F;
-  --label-secondary: rgba(29, 29, 31, 0.66);
-  --label-tertiary: rgba(29, 29, 31, 0.42);
-  --label-quaternary: rgba(29, 29, 31, 0.22);
+  --cx-fg: #F5F5F7;
+  --cx-muted: #A1A1A6;
+  --cx-subtle: #8E8E93;
 
-  /* 发丝分隔线 */
-  --separator-hairline: rgba(0, 0, 0, 0.08);
-  --separator-strong: rgba(0, 0, 0, 0.14);
+  --cx-border: rgba(255, 255, 255, 0.09);
+  --cx-border-strong: rgba(255, 255, 255, 0.16);
 
-  /* 10% 单一强调色与状态语义色 */
-  --accent: #0071E3;
-  --accent-hover: #0077ED;
-  --accent-tint: rgba(0, 113, 227, 0.10);
-  --semantic-green: #248A3D;
-  --semantic-amber: #B25000;
-  --semantic-red: #D70015;
+  --cx-action-bg: #F5F5F7;
+  --cx-action-fg: #141416;
+  --cx-accent: #409CFF;
+  --cx-accent-soft: rgba(64, 156, 255, 0.14);
+  --cx-warn: #FF9F43;
+  --cx-warn-soft: rgba(255, 159, 67, 0.14);
 
-  /* 四档 Vibrancy 毛玻璃材质 */
-  --material-ultrathin: rgba(255, 255, 255, 0.46);
-  --material-thin: rgba(255, 255, 255, 0.66);
-  --material-regular: rgba(255, 255, 255, 0.78);
-  --material-thick: rgba(255, 255, 255, 0.90);
-  --material-border: rgba(255, 255, 255, 0.52);
+  --cx-diff-add-bg: rgba(63, 185, 80, 0.15);
+  --cx-diff-add-fg: #3FB950;
+  --cx-diff-del-bg: rgba(255, 107, 107, 0.15);
+  --cx-diff-del-fg: #FF6B6B;
 
-  /* 克制物理阴影（仅用于浮层与激活滑块） */
-  --shadow-control: 0 1px 2px rgba(0, 0, 0, 0.06), 0 0.5px 1px rgba(0, 0, 0, 0.04);
-  --shadow-sheet: 0 16px 40px rgba(0, 0, 0, 0.10), 0 1px 3px rgba(0, 0, 0, 0.05);
+  --cx-canvas-shadow: 0 1px 3px rgba(0, 0, 0, 0.32), 0 12px 32px rgba(0, 0, 0, 0.28);
+  --cx-composer-shadow: 0 4px 14px rgba(0, 0, 0, 0.35), 0 16px 40px rgba(0, 0, 0, 0.42);
+  --cx-shadow-elevated: 0 22px 56px rgba(0, 0, 0, 0.56);
 
-  /* 同心圆角基准 */
-  --radius-control: 8px;
-  --radius-card: 16px;
-  --radius-sheet: 24px;
-
-  /* Apple 物理曲线回退 */
-  --ease-apple-snappy: cubic-bezier(0.2, 0, 0, 1);
-  --ease-apple-smooth: cubic-bezier(0.22, 1, 0.36, 1);
+  --cx-glass-bg: rgba(34, 34, 38, 0.78);
+  --cx-glass-solid: #202024;
+  --cx-glass-rim: rgba(255, 255, 255, 0.14);
 }
 
-.dark {
-  /* Dark Mode 原则：层级越高，灰度越亮 */
-  --surface-canvas: #0B0B0D;
-  --surface-primary: #161618;
-  --surface-secondary: #1C1C1E;
-  --surface-grouped: #262629;
-  --surface-elevated: #2C2C2E;
-
-  --label-primary: #F5F5F7;
-  --label-secondary: rgba(245, 245, 247, 0.68);
-  --label-tertiary: rgba(245, 245, 247, 0.42);
-  --label-quaternary: rgba(245, 245, 247, 0.20);
-
-  --separator-hairline: rgba(255, 255, 255, 0.10);
-  --separator-strong: rgba(255, 255, 255, 0.18);
-
-  --accent: #0A84FF;
-  --accent-hover: #409CFF;
-  --accent-tint: rgba(10, 132, 255, 0.18);
-  --semantic-green: #30D158;
-  --semantic-amber: #FF9F0A;
-  --semantic-red: #FF453A;
-
-  --material-ultrathin: rgba(28, 28, 30, 0.44);
-  --material-thin: rgba(28, 28, 30, 0.62);
-  --material-regular: rgba(28, 28, 30, 0.76);
-  --material-thick: rgba(36, 36, 38, 0.88);
-  --material-border: rgba(255, 255, 255, 0.12);
-
-  --shadow-control: 0 1px 2px rgba(0, 0, 0, 0.35);
-  --shadow-sheet: 0 20px 48px rgba(0, 0, 0, 0.55);
+[data-cx-theme="oled"] {
+  --cx-bg: #000000;
+  --cx-sidebar: #000000;
+  --cx-canvas: #0B0B0D;
+  --cx-surface: #121215;
+  --cx-tray: #08080A;
+  --cx-elevated: #1C1C20;
+  --cx-border: rgba(255, 255, 255, 0.12);
+  --cx-border-strong: rgba(255, 255, 255, 0.20);
+  --cx-fg: #FFFFFF;
+  --cx-muted: #A8A8AE;
+  --cx-subtle: #8E8E93;
+  --cx-action-bg: #FFFFFF;
+  --cx-action-fg: #000000;
+  --cx-glass-bg: rgba(18, 18, 22, 0.84);
+  --cx-glass-solid: #121215;
 }
 
-/* 光学排版与等宽数字基础设施 */
-html {
-  font-family: var(--font-sans);
-  background-color: var(--surface-canvas);
-  color: var(--label-primary);
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
+.cx-chrome-glass {
+  background-color: var(--cx-glass-bg);
+  backdrop-filter: var(--cx-glass-blur);
+  -webkit-backdrop-filter: var(--cx-glass-blur);
+  box-shadow: inset 0 1px 0 var(--cx-glass-rim), var(--cx-shadow-elevated);
 }
 
-.dark body {
-  /* 暗底浅字光学微补偿 */
-  letter-spacing: 0.006em;
+@media (prefers-reduced-transparency: reduce) {
+  .cx-chrome-glass {
+    background-color: var(--cx-glass-solid);
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
 }
 
-h1, h2, h3 {
-  font-family: var(--font-display);
-  text-wrap: balance;
-}
-
-.apple-numeric {
-  font-variant-numeric: tabular-nums;
-}
-
-.apple-vibrancy-regular {
-  background-color: var(--material-regular);
-  backdrop-filter: saturate(180%) blur(24px);
-  -webkit-backdrop-filter: saturate(180%) blur(24px);
-  border: 1px solid var(--material-border);
-}
-
-/* Liquid Glass 功能浮层近似实现（严禁用于内容卡片或列表行） */
-.apple-liquid-glass-regular {
-  background-color: var(--material-regular);
-  backdrop-filter: saturate(160%) blur(26px);
-  -webkit-backdrop-filter: saturate(160%) blur(26px);
-  border: 1px solid var(--material-border);
-  box-shadow: inset 0 0.5px 0 rgba(255, 255, 255, 0.45), 0 8px 28px rgba(0, 0, 0, 0.08);
-}
-
-.dark .apple-liquid-glass-regular {
-  box-shadow: inset 0 0.5px 0 rgba(255, 255, 255, 0.16), 0 12px 32px rgba(0, 0, 0, 0.42);
-}
-
-.apple-liquid-glass-clear {
-  background-color: var(--material-ultrathin);
-  backdrop-filter: saturate(145%) blur(12px);
-  -webkit-backdrop-filter: saturate(145%) blur(12px);
-  border: 1px solid rgba(255, 255, 255, 0.36);
-}
-
-.apple-focus:focus-visible {
-  outline: none;
-  box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 38%, transparent);
-}
-
-/* 无障碍降级三件套：减弱动态、降低透明度、增强对比度 */
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
     animation-duration: 0.01ms !important;
     transition-duration: 0.01ms !important;
-  }
-}
-
-@media (prefers-reduced-transparency: reduce) {
-  .apple-vibrancy-regular,
-  .apple-liquid-glass-regular,
-  .apple-liquid-glass-clear {
-    background-color: var(--surface-elevated);
-    backdrop-filter: none;
-    -webkit-backdrop-filter: none;
-    border-color: var(--separator-strong);
-  }
-}
-
-@media (prefers-contrast: more) {
-  :root {
-    --label-secondary: rgba(29, 29, 31, 0.84);
-    --separator-hairline: rgba(0, 0, 0, 0.24);
-    --separator-strong: rgba(0, 0, 0, 0.38);
-  }
-  .dark {
-    --label-secondary: rgba(245, 245, 247, 0.86);
-    --separator-hairline: rgba(255, 255, 255, 0.28);
-    --separator-strong: rgba(255, 255, 255, 0.42);
   }
 }

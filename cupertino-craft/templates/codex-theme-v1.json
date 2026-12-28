@@ -1,0 +1,18 @@
+{
+  "codeThemeId": "cupertino-codex",
+  "theme": {
+    "base": "light",
+    "colors": {
+      "background": "#F5F5F7",
+      "canvas": "#FFFFFF",
+      "surface": "#FFFFFF",
+      "tray": "#F2F2F4",
+      "foreground": "#1D1D1F",
+      "muted": "#595960",
+      "border": "rgba(0, 0, 0, 0.075)",
+      "accent": "#0066CC",
+      "warn": "#B25000"
+    }
+  },
+  "variant": "cupertino-codex-v5.1"
+}

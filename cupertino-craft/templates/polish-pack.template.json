@@ -1,0 +1,18 @@
+{
+  "$schema": "codex-polish-pack-v1",
+  "id": "01-liquid-glass-chrome",
+  "name": "Liquid Glass Chrome",
+  "baseTheme": "light",
+  "neverOverrides": [
+    "layout.insetFloatingCanvas",
+    "materials.opaqueContentLayer",
+    "motion.reducedMotionFallback",
+    "accessibility.wcagContrastFloor"
+  ],
+  "tokens": {
+    "--cx-glass-bg": "rgba(252, 252, 254, 0.72)",
+    "--cx-glass-blur": "saturate(190%) blur(24px)",
+    "--cx-radius-canvas": "20px"
+  },
+  "codexThemeString": "codex-theme-v1:{\"codeThemeId\":\"cupertino-glass\",\"theme\":{\"base\":\"light\",\"colors\":{\"background\":\"#F2F2F7\",\"surface\":\"#FFFFFF\",\"foreground\":\"#1D1D1F\"}}}"
+}

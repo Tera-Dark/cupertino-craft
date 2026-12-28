@@ -1,6 +1,6 @@
 {
-  "name": "Cupertino Craft",
-  "description": "融合 Impeccable 模块化架构、Apple 2026 HIG 八大原则、Liquid Glass 双层规范与五透镜评审法的 AI Agent 设计技能包与交互式工作台。",
+  "name": "Cupertino Craft v5.1 · Universal Codex × Apple Fusion",
+  "description": "通用现代前端设计基底 Skill：融合 OpenAI Codex 清晰效率骨架与 Apple HIG 两层材质、3 层人眼物理动效、中英舒适排版及零依赖自动化体检门禁。",
   "requestFramePermissions": [],
-  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+  "majorCapabilities": []
 }

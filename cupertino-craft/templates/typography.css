@@ -1,0 +1,48 @@
+/* Cupertino Craft v5.1 — Modern CJK + Latin Typography Foundation
+ * 6-level semantic type scale, balanced headings, optimal 60-68ch reading measure,
+ * and monospaced tabular numerals for metrics and code.
+ */
+
+.cx-text-display {
+  font-size: clamp(2.125rem, 4.5vw, 3.25rem);
+  line-height: 1.12;
+  letter-spacing: -0.032em;
+  font-weight: 600;
+  text-wrap: balance;
+}
+
+.cx-text-title {
+  font-size: clamp(1.5rem, 2.6vw, 1.875rem);
+  line-height: 1.24;
+  letter-spacing: -0.025em;
+  font-weight: 600;
+  text-wrap: balance;
+}
+
+.cx-text-section {
+  font-size: 1.125rem;
+  line-height: 1.38;
+  letter-spacing: -0.018em;
+  font-weight: 600;
+}
+
+.cx-text-body {
+  font-size: 0.96875rem; /* 15.5px — comfortable long-form CJK + Latin reading */
+  line-height: 1.72;
+  letter-spacing: 0.004em;
+  text-wrap: pretty;
+}
+
+.cx-text-caption {
+  font-size: 0.8125rem; /* 13px */
+  line-height: 1.55;
+}
+
+.cx-prose {
+  max-width: 66ch;
+}
+
+.cx-code {
+  font-family: var(--cx-font-code);
+  font-variant-numeric: tabular-nums;
+}

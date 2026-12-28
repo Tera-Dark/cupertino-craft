@@ -1,28 +1,29 @@
-# AGENTS.md — Cupertino Craft 仓库维护守则
+# AGENTS.md — 仓库维护守则（Cupertino Craft v5.1 · Universal Codex × Apple Fusion）
 
-本仓库同时托管 **可分发给外部 AI Agent 的 `cupertino-craft/` Skill 包** 与 **React + Tailwind v4 交互式规范工作台**。修改本仓库代码或文档前，请遵守以下硬边界：
+本仓库托管 **Cupertino Craft v5.1 通用前端设计基底 Skill（`cupertino-craft/`）** 与 **公开产品介绍网站及交互手感体验馆（`src/`）**。
 
-## 核心红线（不可违反）
-1. **单点真相（Single Source of Truth）**：`cupertino-craft/` 目录下的全部 20 份文件均为导出产物。**严禁直接手改 `cupertino-craft/` 内的文件**——必须修改 `src/data/skillFiles.ts`，再执行 `npm run export:skill` 同步覆盖。
-2. **双数据源同步**：新增或修改 `/cupertino` 指令与反 AI 味检测规则时，必须同时更新 `src/data/skillFiles.ts`（Skill 文档源）与 `src/data/commandsAndRules.ts`（工作台交互数据源），保持指令数、规则编号与分级一致。
-3. **模板字符串转义**：`src/data/skillFiles.ts` 以 JS 模板字面量承载 Markdown，正文中出现的反引号必须转义为 `` \` ``，修改后务必执行 `npm run export:skill` 验证可执行性。
-4. **狗粮纪律（Dogfooding）**：修改 `src/` 工作台 UI 时，自身必须遵守 Cupertino Craft 红线（同心圆角、去胶囊化、Light/Dark 双态及 `prefers-reduced-motion` / `prefers-reduced-transparency` / `prefers-contrast` 降级）。
-5. **不硬编码数量文案**：工作台组件中的文件数、指令数、规则数均从 `SKILL_FILES`、`CUPERTINO_COMMANDS`、`ANTI_SLOP_RULES` 动态读取。
+## 核心红线
+1. **单点真相**：`cupertino-craft/` 下 22 份自动导出文件严禁手改（仅 `LICENSE` 为静态文件）；必须修改 `src/data/skillFiles.ts` 后运行 `npm run export:skill`（脚本会自动清理旧目录残留）。
+2. **两层材质与变量解耦**：`src/` 组件严禁硬编码颜色，全部消费 `var(--cx-*)`；正文、表格、代码与 Diff 等内容层 100% 不透明，仅导航浮栏、弹层、术语解析卡与 HUD 允许 `.cx-chrome-glass` 且必须保留 `prefers-reduced-transparency` / `prefers-reduced-motion` 降级。
+3. **3 层人眼物理动效**：微触感 160ms / 浮层涌现 240ms / 阅读揭示 380ms，仅动 GPU 合成属性（`transform / opacity`），禁止 `transition-all` 与 `>= 600ms` 拖沓动画。
+4. **审计与对比度同源**：修改 CX01–CX12 规则或语义色值时，同步维护 `src/data/skillFiles.ts`（`audit-ui.mjs` / `contrast.mjs` / `tokens.css`）、`src/index.css` 与 `src/utils/uiAuditor.ts`。
+5. **交付前必过 6 道门禁**：执行 `npm run check`（`export:skill -> verify:skill -> contrast:check -> audit:self -> lint -> build`）直至全绿。
 
 ## 常用命令
 ```bash
-npm run dev           # 启动本地工作台（http://localhost:3000）
-npm run export:skill  # 从 src/data/skillFiles.ts 重新导出 cupertino-craft/ 全量 20 份文件
-npm run lint          # 运行 TypeScript 类型检查（tsc --noEmit）
-npm run build         # 运行 Vite 生产构建
+npm run dev             # 启动本地产品介绍网站（http://localhost:3000）
+npm run export:skill    # 重新导出 cupertino-craft/ 并自动清理历史残留文件
+npm run verify:skill    # 校验 Frontmatter、引用路径与 3 件套 CSS 模板完整性
+npm run contrast:check  # 实算 light / dark / oled 全套 33 组 WCAG 2.1 对比度
+npm run audit:self      # 使用 audit-ui.mjs --strict 自检 src/ 源码（CX01–CX12）
+npm run check           # 一键全检 6 道门禁
 ```
 
-## 深入文档指针
-| 路径 | 用途 |
+## 深入源码指针
+| 路径 | 职责 |
 | :--- | :--- |
-| `README.md` | 外部用户安装指南、指令路由表与仓库概览 |
-| `CONTRIBUTING.md` | 规则编写标准与 PR 提交规范 |
-| `src/data/skillFiles.ts` | Skill 宪法、9 份专项手册、多 Agent 入口与模板唯一数据源 |
-| `src/data/commandsAndRules.ts` | 14 条 `/cupertino` 指令与 36 条审计规则交互数据源 |
-| `scripts/export-skill.ts` | Skill 包导出脚本（同步生成 `cupertino-craft/` 与 `ALL-IN-ONE-PROMPT.md`） |
-| `cupertino-craft/SKILL.md` | 导出的 Skill 主入口宪法（只读产物，勿手改） |
+| `src/data/skillFiles.ts` | Skill 宪法、8 份手册、3 件套 CSS 地基、`audit-ui.mjs` 与 `contrast.mjs` 单点真相 |
+| `src/data/glossaryData.ts` | 官网虚线下划线交互术语解析词典（白话解释 × 专业术语） |
+| `src/utils/uiAuditor.ts` | 与 CLI 100% 同源的前端实时 CX01–CX12 审计与 WCAG 2.1 对比度计算引擎 |
+| `scripts/verify-skill.mjs` | Skill Frontmatter、引用路径与模板完整性校验门禁 |
+| `cupertino-craft/SKILL.md` | 导出的 Skill 总入口宪法与 4 类通用项目路由 |
