@@ -34,8 +34,8 @@
 /* Segmented control sliding pill indicator */
 .cx-segment-pill {
   transition:
-    transform 260ms var(--cx-ease-spring-bounce),
-    width 260ms var(--cx-ease-spring-bounce);
+    transform 240ms var(--cx-ease-spring),
+    width 240ms var(--cx-ease-spring);
   will-change: transform, width;
 }
 

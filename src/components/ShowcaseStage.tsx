@@ -63,6 +63,12 @@ export function ShowcaseStage({ activePackId, onSelectPack, onNotify }: Showcase
   const [comments, setComments] = useState<InlineComment[]>([]);
   const [committed, setCommitted] = useState(false);
 
+  // Micro-controls specimen states
+  const [autoSave, setAutoSave] = useState(true);
+  const [strictGate, setStrictGate] = useState(true);
+  const [density, setDensity] = useState<'comfortable' | 'compact'>('comfortable');
+  const [blurLevel, setBlurLevel] = useState(20);
+
   const project = SHOWCASE_PROJECTS[projectIdx];
 
   const handleCycleProject = () => {
@@ -424,12 +430,14 @@ export function ShowcaseStage({ activePackId, onSelectPack, onNotify }: Showcase
           </div>
         )}
 
-        {/* ==================== TAB 4: COMPLEX WORKFLOW KEPT CALM ==================== */}
+        {/* ==================== TAB 4: COMPLEX WORKFLOW & CRAFTED MICRO-CONTROLS ==================== */}
         {tab === 'workflow' && (
           <div className="space-y-6">
             <div className="space-y-2">
               <div className="text-[13.5px] text-[var(--cx-muted)]">
-                即使面对多环境输入与逐行代码审阅这类重度工具场景，依然可以靠清晰的分区与 <GlossaryTerm id="non-blocking-undo">零弹窗撤销</GlossaryTerm> 保持轻松顺手。
+                彻底告别直角黑框原生下拉框：所有下拉菜单、开关、勾选、滑块与滚动条全部做过{' '}
+                <GlossaryTerm id="native-chrome">原生控件接管</GlossaryTerm>，搭配{' '}
+                <GlossaryTerm id="non-blocking-undo">零弹窗撤销</GlossaryTerm>，重度工具照样清爽高级。
               </div>
               <CodexComposer
                 project={project}
@@ -441,6 +449,79 @@ export function ShowcaseStage({ activePackId, onSelectPack, onNotify }: Showcase
                   onNotify(`已模拟派发至 ${project}（${meta.model} · ${meta.approval}）：${text.slice(0, 18)}`);
                 }}
               />
+            </div>
+
+            {/* Crafted Micro-Controls Bar (Switch / Checkbox / Radio / Range) */}
+            <div className="rounded-[12px] border border-[var(--cx-border)] bg-[var(--cx-tray)] p-4">
+              <div className="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-[var(--cx-border)]">
+                <span className="text-[12.5px] font-semibold text-[var(--cx-fg)]">
+                  小众原生控件全覆盖标本（直接收录于 templates/controls.css）
+                </span>
+                <span className="cx-code text-[11px] text-[var(--cx-subtle)]">
+                  Switch · Checkbox · Radio · Range · Scrollbar
+                </span>
+              </div>
+              <div className="mt-3 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-[12.5px]">
+                <label className="flex items-center justify-between gap-2 rounded-[9px] border border-[var(--cx-border)] bg-[var(--cx-canvas)] px-3 py-2 cursor-pointer">
+                  <span className="text-[var(--cx-fg)]">自动保存草稿</span>
+                  <input
+                    type="checkbox"
+                    role="switch"
+                    checked={autoSave}
+                    onChange={(e) => setAutoSave(e.target.checked)}
+                    className="cx-switch"
+                  />
+                </label>
+
+                <label className="flex items-center justify-between gap-2 rounded-[9px] border border-[var(--cx-border)] bg-[var(--cx-canvas)] px-3 py-2 cursor-pointer">
+                  <span className="text-[var(--cx-fg)]">严格拦截裸 select</span>
+                  <input
+                    type="checkbox"
+                    checked={strictGate}
+                    onChange={(e) => setStrictGate(e.target.checked)}
+                    className="cx-checkbox"
+                  />
+                </label>
+
+                <div className="flex items-center justify-between gap-3 rounded-[9px] border border-[var(--cx-border)] bg-[var(--cx-canvas)] px-3 py-2">
+                  <label className="inline-flex items-center gap-1.5 cursor-pointer text-[var(--cx-fg)]">
+                    <input
+                      type="radio"
+                      name="cx-density"
+                      checked={density === 'comfortable'}
+                      onChange={() => setDensity('comfortable')}
+                      className="cx-radio"
+                    />
+                    <span>舒展</span>
+                  </label>
+                  <label className="inline-flex items-center gap-1.5 cursor-pointer text-[var(--cx-fg)]">
+                    <input
+                      type="radio"
+                      name="cx-density"
+                      checked={density === 'compact'}
+                      onChange={() => setDensity('compact')}
+                      className="cx-radio"
+                    />
+                    <span>紧凑</span>
+                  </label>
+                </div>
+
+                <div className="flex items-center gap-2.5 rounded-[9px] border border-[var(--cx-border)] bg-[var(--cx-canvas)] px-3 py-2">
+                  <span className="shrink-0 text-[var(--cx-muted)]">模糊</span>
+                  <input
+                    type="range"
+                    min={8}
+                    max={32}
+                    value={blurLevel}
+                    onChange={(e) => setBlurLevel(Number(e.target.value))}
+                    aria-label="浮层模糊半径演示"
+                    className="cx-range"
+                  />
+                  <span className="cx-code w-9 shrink-0 text-right text-[11.5px] text-[var(--cx-fg)]">
+                    {blurLevel}px
+                  </span>
+                </div>
+              </div>
             </div>
 
             <div className="space-y-2.5 border-t border-[var(--cx-border)] pt-5">

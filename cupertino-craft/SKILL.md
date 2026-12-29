@@ -33,14 +33,15 @@ metadata:
 
 ---
 
-## 1. 三件套开箱即用 CSS 地基 + 四条绝对红线
+## 1. 四件套开箱即用 CSS 地基 + 五条绝对红线
 
-起新项目直接拷贝 `templates/tokens.css`、`templates/motion.css` 与 `templates/typography.css`，并严守：
+起新项目直接拷贝 `templates/tokens.css`、`templates/motion.css`、`templates/typography.css` 与 `templates/controls.css`，并严守：
 
-1. **两层材质铁律**：对话、文档、表格、代码等内容层 **100% 不透明**；仅导航浮栏、弹层、术语卡、HUD 提示使用 `.cx-chrome-glass`，且强制配 `prefers-reduced-transparency` 实色回退（`CX08 / CX12`）。
+1. **两层材质铁律**：对话、文档、表格、代码等内容层 **100% 不透明**；仅导航浮栏、弹层、下拉菜单、术语卡、HUD 提示使用 `.cx-chrome-glass`，且强制配 `prefers-reduced-transparency` 实色回退（`CX08 / CX12`）。
 2. **人眼适配 3 层动效**：微触感 `160ms` · 浮层涌现 `240ms` · 阅读揭示 `380ms`，仅动 `transform / opacity`，禁 `transition-all` 与 `>= 600ms` 拖沓动画，强制配 `prefers-reduced-motion`（`CX06 / CX11`）。
-3. **语义变量与对比度数字底线**：全量消费 `var(--cx-*)`（`CX04`），通过 `scripts/contrast.mjs` 实算亮/暗/OLED 33 组色对（主文 ≥ 7.0:1，次文与信号色 ≥ 4.5:1）。
-4. **鲁棒性底线**：所有异步/边界场景必须补全加载骨架、空状态、可恢复错误态、长文本截断（`min-w-0`）与无阻塞撤销（`CX07 / CX09`）。
+3. **原生与小众控件全接管（拒绝廉价破功）**：**严禁直接裸用原生 `<select>`（`CX13`）**，必须采用带弹簧涌现、防溢边定位与完整键盘无障碍的自定义 `.cx-chrome-glass` Listbox；同时通过 `templates/controls.css` 全局接管滚动条、`color-scheme`、`::selection`、`:-webkit-autofill`、开关/勾选/单选/滑块等全部边缘原生样式。
+4. **语义变量与对比度数字底线**：全量消费 `var(--cx-*)`（`CX04`），通过 `scripts/contrast.mjs` 实算亮/暗/OLED 33 组色对（主文 ≥ 7.0:1，次文与信号色 ≥ 4.5:1）。
+5. **鲁棒性底线**：所有异步/边界场景必须补全加载骨架、空状态、可恢复错误态、长文本截断（`min-w-0`）、IME 组合输入防误提交与无阻塞撤销（`CX07 / CX09`）。
 
 ---
 
@@ -54,7 +55,7 @@ metadata:
 | `/craft layout` | 搭结构 | 搭建悬浮实色画布、响应式退化与舒适中英排版行宽 | `reference/01-fusion-philosophy-and-layout.md`, `reference/08-motion-typography-and-robustness.md` |
 | `/craft composer` | 调手感 | 落地双层悬浮输入底座、弹性滑块、术语解析弹窗与 3 层物理动效 | `reference/02-dual-composer-and-hero.md`, `templates/motion.css` |
 | `/craft diff` | 强审阅 | 搭建高对比 Diff / 数据审阅、行级批注与零弹窗顶部 HUD 撤销 | `reference/03-diff-review-and-worktree.md` |
-| `/craft pack` | 换皮肤 | 挂载 4 套 Layer 1 热插拔美化包与跨端原生词汇转译 | `reference/06-polish-pack-and-cross-platform.md`, `templates/typography.css` |
+| `/craft pack` | 换皮肤 | 挂载 4 套 Layer 1 热插拔美化包、小众控件覆盖与跨端词汇转译 | `reference/06-polish-pack-and-cross-platform.md`, `templates/typography.css`, `templates/controls.css` |
 | `/craft review` | 做评审 | 启动双人格评审（HIG 规范审查官 + 工作室设计总监）与 5 维透镜 | `reference/05-dual-persona-review-and-lens.md`, `reference/04-apple-materials-and-accessibility.md` |
 | `/craft audit` | 过体检 | 运行 `scripts/contrast.mjs` + `scripts/audit-ui.mjs --strict` 直至全绿 | `scripts/audit-ui.mjs`, `scripts/contrast.mjs`, `reference/07-deterministic-audit-and-contrast.md` |
 

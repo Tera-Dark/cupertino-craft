@@ -41,14 +41,15 @@ metadata:
 
 ---
 
-## 1. 三件套开箱即用 CSS 地基 + 四条绝对红线
+## 1. 四件套开箱即用 CSS 地基 + 五条绝对红线
 
-起新项目直接拷贝 `templates/tokens.css`、`templates/motion.css` 与 `templates/typography.css`，并严守：
+起新项目直接拷贝 `templates/tokens.css`、`templates/motion.css`、`templates/typography.css` 与 `templates/controls.css`，并严守：
 
-1. **两层材质铁律**：对话、文档、表格、代码等内容层 **100% 不透明**；仅导航浮栏、弹层、术语卡、HUD 提示使用 `.cx-chrome-glass`，且强制配 `prefers-reduced-transparency` 实色回退（`CX08 / CX12`）。
+1. **两层材质铁律**：对话、文档、表格、代码等内容层 **100% 不透明**；仅导航浮栏、弹层、下拉菜单、术语卡、HUD 提示使用 `.cx-chrome-glass`，且强制配 `prefers-reduced-transparency` 实色回退（`CX08 / CX12`）。
 2. **人眼适配 3 层动效**：微触感 `160ms` · 浮层涌现 `240ms` · 阅读揭示 `380ms`，仅动 `transform / opacity`，禁 `transition-all` 与 `>= 600ms` 拖沓动画，强制配 `prefers-reduced-motion`（`CX06 / CX11`）。
-3. **语义变量与对比度数字底线**：全量消费 `var(--cx-*)`（`CX04`），通过 `scripts/contrast.mjs` 实算亮/暗/OLED 33 组色对（主文 ≥ 7.0:1，次文与信号色 ≥ 4.5:1）。
-4. **鲁棒性底线**：所有异步/边界场景必须补全加载骨架、空状态、可恢复错误态、长文本截断（`min-w-0`）与无阻塞撤销（`CX07 / CX09`）。
+3. **原生与小众控件全接管（拒绝廉价破功）**：**严禁直接裸用原生 `<select>`（`CX13`）**，必须采用带弹簧涌现、防溢边定位与完整键盘无障碍的自定义 `.cx-chrome-glass` Listbox；同时通过 `templates/controls.css` 全局接管滚动条、`color-scheme`、`::selection`、`:-webkit-autofill`、开关/勾选/单选/滑块等全部边缘原生样式。
+4. **语义变量与对比度数字底线**：全量消费 `var(--cx-*)`（`CX04`），通过 `scripts/contrast.mjs` 实算亮/暗/OLED 33 组色对（主文 ≥ 7.0:1，次文与信号色 ≥ 4.5:1）。
+5. **鲁棒性底线**：所有异步/边界场景必须补全加载骨架、空状态、可恢复错误态、长文本截断（`min-w-0`）、IME 组合输入防误提交与无阻塞撤销（`CX07 / CX09`）。
 
 ---
 
@@ -62,7 +63,7 @@ metadata:
 | `/craft layout` | 搭结构 | 搭建悬浮实色画布、响应式退化与舒适中英排版行宽 | `reference/01-fusion-philosophy-and-layout.md`, `reference/08-motion-typography-and-robustness.md` |
 | `/craft composer` | 调手感 | 落地双层悬浮输入底座、弹性滑块、术语解析弹窗与 3 层物理动效 | `reference/02-dual-composer-and-hero.md`, `templates/motion.css` |
 | `/craft diff` | 强审阅 | 搭建高对比 Diff / 数据审阅、行级批注与零弹窗顶部 HUD 撤销 | `reference/03-diff-review-and-worktree.md` |
-| `/craft pack` | 换皮肤 | 挂载 4 套 Layer 1 热插拔美化包与跨端原生词汇转译 | `reference/06-polish-pack-and-cross-platform.md`, `templates/typography.css` |
+| `/craft pack` | 换皮肤 | 挂载 4 套 Layer 1 热插拔美化包、小众控件覆盖与跨端词汇转译 | `reference/06-polish-pack-and-cross-platform.md`, `templates/typography.css`, `templates/controls.css` |
 | `/craft review` | 做评审 | 启动双人格评审（HIG 规范审查官 + 工作室设计总监）与 5 维透镜 | `reference/05-dual-persona-review-and-lens.md`, `reference/04-apple-materials-and-accessibility.md` |
 | `/craft audit` | 过体检 | 运行 `scripts/contrast.mjs` + `scripts/audit-ui.mjs --strict` 直至全绿 | `scripts/audit-ui.mjs`, `scripts/contrast.mjs`, `reference/07-deterministic-audit-and-contrast.md` |
 
@@ -255,6 +256,7 @@ node scripts/audit-ui.mjs src --strict
 | **CX10** | P2 | 超宽全大写标签与公关废话 / `✨` | 通俗、克制、直白的现代产品语言 |
 | **CX11** | P1 | CSS 含动画缺 `prefers-reduced-motion` | 补全减动效媒体查询 |
 | **CX12** | P1 | CSS 用 `backdrop-filter` 缺 `prefers-reduced-transparency` | 补全不透明实色回退 |
+| **CX13** | P1 | 直接裸用原生 `<select>` 导致廉价直角黑框菜单 | 改用自定义 `.cx-chrome-glass` Listbox 组件（支持防溢边与上下键） |
 
 ---
 
@@ -296,6 +298,22 @@ node scripts/audit-ui.mjs src --strict
 4. **超长文本防撑爆**：Flex/Grid 子项一律加 `min-w-0`，单行标题加 `truncate`，按钮文字加 `whitespace-nowrap` 防意外折成两行。
 5. **弹层防溢边**：悬浮菜单与术语解析弹窗动态检测视口边界，绝不被屏幕边缘裁切。
 6. **四重系统适配**：同时经受住浅色、深色/OLED、`prefers-reduced-motion` 与 `prefers-reduced-transparency` 四重切换考验。
+
+---
+
+## 4. 原生与小众浏览器控件全方位样式覆盖（拒绝一秒破功）
+
+很多页面主布局很高级，却在点开一个下拉菜单、拖一下滚动条、或浏览器自动填充表单时瞬间显得廉价。起新项目必须直接引入 `templates/controls.css` 并遵守以下 9 项全覆盖清单：
+
+1. **下拉菜单（禁裸 `<select>`，`CX13` 强制拦截）**：Windows / Linux 浏览器原生 `<select>` 弹层永远是丑陋直角黑框。必须改用自定义 `.cx-chrome-glass` 浮层 Listbox（带 `createPortal` 防裁切、自动向上/向下翻转、选项副标题、选中对勾与 `ArrowUp / ArrowDown / Enter / Escape` 键盘导航）。
+2. **全局与局部滚动条**：统一隐藏 Windows 上下三角按钮，设为 7px 极细圆角半透明胶囊，随浅色/深色/OLED 自动换色。
+3. **`color-scheme` 系统底色同步**：亮色声明 `color-scheme: light`、暗色/OLED 声明 `color-scheme: dark`，杜绝暗夜模式下系统原生滚动槽和日期控件泛白。
+4. **文本选中与输入框光标**：用 `::selection` 柔蓝半透明底替代刺眼默认蓝，`caret-color` 统一跟随 `--cx-accent`。
+5. **浏览器自动填充去脏底**：覆盖 `:-webkit-autofill` 消除 Chrome/Edge 自动填充账号密码时的土黄/脏蓝底色。
+6. **数字与搜索输入框清理**：隐藏 `input[type="number"]` 过时的上下微调小箭头与 `input[type="search"]` 丑陋蓝叉。
+7. **开关 / 勾选 / 单选 / 滑块全精雕**：使用 `.cx-switch`（弹性拨动）、`.cx-checkbox`（圆角勾选回弹）、`.cx-radio`（同心圆）、`.cx-range`（细轨带阴影圆钮）替代系统丑表单。
+8. **焦点环与移动端防蓝闪**：全局 `-webkit-tap-highlight-color: transparent` 消除触屏蓝闪；仅在键盘 `:focus-visible` 时呈现 `2px` 偏移精致焦点环。
+9. **原生 `<details>`、`<dialog>::backdrop` 与中文 IME 防误发**：消除 `<summary>` 丑三角、柔和暗幕遮罩，并在回车提交时务必检查 `!e.nativeEvent.isComposing` 防止中文拼音选词误发。
 
 ---
 

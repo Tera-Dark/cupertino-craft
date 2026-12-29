@@ -92,4 +92,11 @@ export const GLOSSARY: Record<string, GlossaryEntry> = {
     whyItMatters: '日常顺手操作零打断，不小心手滑也能秒级无损撤回，流畅又有安全感。',
     technicalTerm: 'Non-Blocking Action + Floating Undo HUD',
   },
+  'native-chrome': {
+    id: 'native-chrome',
+    label: '原生控件接管',
+    plainSummary: '把浏览器默认长得最丑、最容易显廉价的下拉菜单、粗滚动条、开关、滑块和自动填充底色，全部统一精雕成同一套苹果质感。',
+    whyItMatters: '防止精美页面因为一个直角黑框下拉菜单或灰突突的滚动条“一秒破功”，做到每个死角都耐看。',
+    technicalTerm: 'Custom Glass Listbox + templates/controls.css + CX13 Gate',
+  },
 };

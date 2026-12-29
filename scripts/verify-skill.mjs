@@ -63,6 +63,7 @@ for (const required of [
   'templates/tokens.css',
   'templates/motion.css',
   'templates/typography.css',
+  'templates/controls.css',
   'templates/codex-theme-v1.json',
   'templates/polish-pack.template.json',
   'reference/08-motion-typography-and-robustness.md',

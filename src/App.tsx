@@ -411,7 +411,7 @@ export default function App() {
             {[
               { value: '4 类场景', label: '工具 / 官网 / 看板 / 阅读通用' },
               { value: '33 / 33', label: '浅色·深色·OLED 全绿达标' },
-              { value: '3 件地基', label: '色彩·动效·排版直接拷贝' },
+              { value: '4 件地基', label: '色彩·动效·排版·控件即拿即用' },
               { value: '0 依赖', label: '不绑死框架，开箱即用' },
             ].map((stat, idx) => (
               <Reveal key={stat.label} delayMs={idx * 50} immediate>
@@ -711,7 +711,7 @@ export default function App() {
                 <div className="overflow-hidden rounded-[var(--cx-radius-canvas)] border border-[var(--cx-border)] bg-[var(--cx-canvas)] shadow-[var(--cx-canvas-shadow)] flex flex-col">
                   <div className="flex items-center justify-between border-b border-[var(--cx-border)] bg-[var(--cx-tray)] px-4 py-2.5 text-[12.5px] text-[var(--cx-muted)]">
                     <span>粘贴任意前端代码，实时捉虫</span>
-                    <span className="cx-code text-[11.5px]">12 条自动红线</span>
+                    <span className="cx-code text-[11.5px]">13 条自动红线</span>
                   </div>
                   <textarea
                     value={auditCode}
@@ -847,7 +847,7 @@ export default function App() {
                   全部 {SKILL_FILES.length} 份文件 + 合并 Prompt，直接在线翻阅或打包带走
                 </h2>
                 <p className="cx-text-body mt-2 text-[var(--cx-muted)]">
-                  包含可直接拷贝到新项目的 3 件套基础 CSS（色彩、动效、排版）、8 份设计手册与 2 份自动体检脚本。
+                  包含可直接拷贝到新项目的 4 件套基础 CSS（色彩、动效、排版、小众原生控件全覆盖）、8 份设计手册与 2 份自动体检脚本。
                 </p>
               </div>
               <button

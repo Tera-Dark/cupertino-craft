@@ -92,6 +92,13 @@ const LINE_RULES = [
     pattern: /(?:\buppercase\b[^\n"]*\btracking-widest\b|赋能下一代|无缝赋能|颠覆性体验|✨)/,
     fix: '使用通俗、克制、直接明了的现代产品语言',
   },
+  {
+    code: 'CX13',
+    severity: 'P1',
+    title: '禁止直接裸用原生 <select>（Windows/Linux 弹出直角黑框极显廉价）',
+    pattern: /<select\b/,
+    fix: '改用自定义微玻璃 Popover/Listbox 组件（如 CraftSelect，带弹簧涌现、选中对勾与键盘上下键）',
+  },
 ];
 
 function collectFiles(entry) {

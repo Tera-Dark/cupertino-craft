@@ -113,6 +113,13 @@ const LINE_RULES: LinePatternRule[] = [
     pattern: /(?:\buppercase\b[^\n"]*\btracking-widest\b|赋能下一代|无缝赋能|颠覆性体验|✨)/,
     fix: '回归 Codex × Apple 克制精准的产品文案与工程动词',
   },
+  {
+    code: 'CX13',
+    severity: 'P1',
+    title: '禁止直接裸用原生 <select>（Windows/Linux 弹出直角黑框极显廉价）',
+    pattern: /<select\b/,
+    fix: '改用自定义微玻璃 Popover/Listbox 组件（如 CraftSelect，带弹簧涌现、选中对勾与键盘上下键）',
+  },
 ];
 
 export function auditSourceText(code: string): AuditSummary {
@@ -281,6 +288,7 @@ export const SAMPLE_BAD_CODE = `<article className="backdrop-blur-xl bg-white bo
     <span className="uppercase tracking-widest">AI WORKSPACE</span>
     <span className="inline-block w-2 h-2 rounded-full bg-green-500 animate-pulse" />
   </div>
+  <select className="mt-3"><option>默认直角黑框下拉菜单</option></select>
   <button
     onClick={() => window.confirm('确定丢弃改动吗？')}
     className="mt-4 bg-gradient-to-r from-indigo-500 to-purple-500 transition-all duration-700"

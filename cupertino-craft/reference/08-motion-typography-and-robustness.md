@@ -34,3 +34,19 @@
 4. **超长文本防撑爆**：Flex/Grid 子项一律加 `min-w-0`，单行标题加 `truncate`，按钮文字加 `whitespace-nowrap` 防意外折成两行。
 5. **弹层防溢边**：悬浮菜单与术语解析弹窗动态检测视口边界，绝不被屏幕边缘裁切。
 6. **四重系统适配**：同时经受住浅色、深色/OLED、`prefers-reduced-motion` 与 `prefers-reduced-transparency` 四重切换考验。
+
+---
+
+## 4. 原生与小众浏览器控件全方位样式覆盖（拒绝一秒破功）
+
+很多页面主布局很高级，却在点开一个下拉菜单、拖一下滚动条、或浏览器自动填充表单时瞬间显得廉价。起新项目必须直接引入 `templates/controls.css` 并遵守以下 9 项全覆盖清单：
+
+1. **下拉菜单（禁裸 `<select>`，`CX13` 强制拦截）**：Windows / Linux 浏览器原生 `<select>` 弹层永远是丑陋直角黑框。必须改用自定义 `.cx-chrome-glass` 浮层 Listbox（带 `createPortal` 防裁切、自动向上/向下翻转、选项副标题、选中对勾与 `ArrowUp / ArrowDown / Enter / Escape` 键盘导航）。
+2. **全局与局部滚动条**：统一隐藏 Windows 上下三角按钮，设为 7px 极细圆角半透明胶囊，随浅色/深色/OLED 自动换色。
+3. **`color-scheme` 系统底色同步**：亮色声明 `color-scheme: light`、暗色/OLED 声明 `color-scheme: dark`，杜绝暗夜模式下系统原生滚动槽和日期控件泛白。
+4. **文本选中与输入框光标**：用 `::selection` 柔蓝半透明底替代刺眼默认蓝，`caret-color` 统一跟随 `--cx-accent`。
+5. **浏览器自动填充去脏底**：覆盖 `:-webkit-autofill` 消除 Chrome/Edge 自动填充账号密码时的土黄/脏蓝底色。
+6. **数字与搜索输入框清理**：隐藏 `input[type="number"]` 过时的上下微调小箭头与 `input[type="search"]` 丑陋蓝叉。
+7. **开关 / 勾选 / 单选 / 滑块全精雕**：使用 `.cx-switch`（弹性拨动）、`.cx-checkbox`（圆角勾选回弹）、`.cx-radio`（同心圆）、`.cx-range`（细轨带阴影圆钮）替代系统丑表单。
+8. **焦点环与移动端防蓝闪**：全局 `-webkit-tap-highlight-color: transparent` 消除触屏蓝闪；仅在键盘 `:focus-visible` 时呈现 `2px` 偏移精致焦点环。
+9. **原生 `<details>`、`<dialog>::backdrop` 与中文 IME 防误发**：消除 `<summary>` 丑三角、柔和暗幕遮罩，并在回车提交时务必检查 `!e.nativeEvent.isComposing` 防止中文拼音选词误发。

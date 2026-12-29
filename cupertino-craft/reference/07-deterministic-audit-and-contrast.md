@@ -19,3 +19,4 @@ node scripts/audit-ui.mjs src --strict
 | **CX10** | P2 | 超宽全大写标签与公关废话 / `✨` | 通俗、克制、直白的现代产品语言 |
 | **CX11** | P1 | CSS 含动画缺 `prefers-reduced-motion` | 补全减动效媒体查询 |
 | **CX12** | P1 | CSS 用 `backdrop-filter` 缺 `prefers-reduced-transparency` | 补全不透明实色回退 |
+| **CX13** | P1 | 直接裸用原生 `<select>` 导致廉价直角黑框菜单 | 改用自定义 `.cx-chrome-glass` Listbox 组件（支持防溢边与上下键） |

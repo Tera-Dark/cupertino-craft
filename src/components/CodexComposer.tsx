@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { ArrowUp, Folder, Laptop, Mic, Plus, ShieldCheck } from 'lucide-react';
+import { CraftSelect, type CraftSelectOption } from './CraftSelect';
 
 interface CodexComposerProps {
   project: string;
@@ -9,6 +10,18 @@ interface CodexComposerProps {
   onChangeEnv: (env: 'Local' | 'Worktree') => void;
   onSend: (text: string, meta: { model: string; effort: string; approval: string }) => void;
 }
+
+const MODEL_OPTIONS: readonly CraftSelectOption[] = [
+  { value: 'GPT-5.4', label: 'GPT-5.4', description: '综合均衡 · 默认主力模型' },
+  { value: 'GPT-5.4-Codex', label: 'GPT-5.4-Codex', description: '代码重构与工程审阅专精' },
+  { value: 'GPT-5.4-Mini', label: 'GPT-5.4-Mini', description: '轻量任务 · 毫秒级响应' },
+];
+
+const EFFORT_OPTIONS: readonly CraftSelectOption<'低' | '中' | '高'>[] = [
+  { value: '低', label: '低', description: '快速直出 · 适合简单改字' },
+  { value: '中', label: '中', description: '日常开发 · 速度与深度平衡' },
+  { value: '高', label: '高', description: '深度推理 · 架构设计与排障' },
+];
 
 export function CodexComposer({
   project,
@@ -33,7 +46,7 @@ export function CodexComposer({
   const isFullAccess = approval === '完全访问';
 
   return (
-    <div className="mx-auto w-full max-w-[740px] px-4 pb-5 pt-2">
+    <div className="mx-auto w-full max-w-[740px] px-2 sm:px-4 pb-4 pt-2">
       {/* Upper Context Tray — Codex × Apple Dual-Layer Signature Element */}
       <div className="mx-3.5 flex items-center justify-between gap-3 rounded-t-[var(--cx-radius-tray)] border border-b-0 border-[var(--cx-border)] bg-[var(--cx-tray)] px-3.5 py-2 text-[12px] text-[var(--cx-muted)]">
         <div className="flex items-center gap-3 min-w-0">
@@ -89,7 +102,7 @@ export function CodexComposer({
               onClick={() => setText((t) => (t ? `${t} @src/index.css` : '@src/index.css '))}
               aria-label="附加文件上下文"
               title="挂载文件上下文 (@file)"
-              className="flex h-7 w-7 items-center justify-center rounded-full text-[var(--cx-muted)] hover:bg-[var(--cx-hover)] hover:text-[var(--cx-fg)] transition-colors duration-100"
+              className="cx-pressable flex h-7 w-7 items-center justify-center rounded-full text-[var(--cx-muted)] hover:bg-[var(--cx-hover)] hover:text-[var(--cx-fg)]"
             >
               <Plus className="h-4 w-4" strokeWidth={1.75} />
             </button>
@@ -102,7 +115,7 @@ export function CodexComposer({
                 )
               }
               title="点击切换权限策略"
-              className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[12.5px] font-medium transition-colors duration-100 whitespace-nowrap ${
+              className={`cx-pressable inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[12.5px] font-medium whitespace-nowrap ${
                 isFullAccess
                   ? 'text-[var(--cx-warn)] hover:bg-[var(--cx-warn-soft)]'
                   : 'text-[var(--cx-muted)] hover:bg-[var(--cx-hover)] hover:text-[var(--cx-fg)]'
@@ -113,40 +126,32 @@ export function CodexComposer({
             </button>
           </div>
 
-          {/* Right: Model + Reasoning + Voice + Circular Send */}
-          <div className="flex items-center gap-1.5">
-            <select
-              aria-label="选择模型"
+          {/* Right: Custom Glass Dropdowns (Zero Ugly Native Select) + Voice + Circular Send */}
+          <div className="flex items-center gap-1">
+            <CraftSelect
+              options={MODEL_OPTIONS}
               value={model}
-              onChange={(e) => setModel(e.target.value)}
-              className="rounded-[7px] bg-transparent px-1.5 py-1 text-[12.5px] text-[var(--cx-muted)] hover:bg-[var(--cx-hover)] hover:text-[var(--cx-fg)] transition-colors duration-100"
-            >
-              <option value="GPT-5.4" className="bg-[var(--cx-surface)] text-[var(--cx-fg)]">
-                GPT-5.4
-              </option>
-              <option value="GPT-5.4-Codex" className="bg-[var(--cx-surface)] text-[var(--cx-fg)]">
-                GPT-5.4-Codex
-              </option>
-              <option value="GPT-5.4-Mini" className="bg-[var(--cx-surface)] text-[var(--cx-fg)]">
-                GPT-5.4-Mini
-              </option>
-            </select>
+              onChange={setModel}
+              ariaLabel="选择模型"
+              minMenuWidth={228}
+              align="right"
+            />
+
+            <CraftSelect
+              options={EFFORT_OPTIONS}
+              value={effort}
+              onChange={setEffort}
+              ariaLabel="选择推理深度"
+              minMenuWidth={204}
+              align="right"
+            />
 
             <button
               type="button"
-              onClick={() => setEffort((prev) => (prev === '低' ? '中' : prev === '中' ? '高' : '低'))}
-              title="点击切换推理深度"
-              className="rounded-[7px] px-1.5 py-1 text-[12.5px] text-[var(--cx-muted)] hover:bg-[var(--cx-hover)] hover:text-[var(--cx-fg)] transition-colors duration-100 whitespace-nowrap"
-            >
-              {effort}
-            </button>
-
-            <button
-              type="button"
-              onClick={() => setText('/craft review 请按双人格透镜评审当前工作台界面')}
+              onClick={() => setText('/craft review 请按双人格透镜评审当前页面')}
               aria-label="填充快捷评审指令"
               title="一键填入 /craft review 指令"
-              className="flex h-8 w-8 items-center justify-center rounded-full text-[var(--cx-muted)] hover:bg-[var(--cx-hover)] hover:text-[var(--cx-fg)] transition-colors duration-100"
+              className="cx-pressable flex h-8 w-8 items-center justify-center rounded-full text-[var(--cx-muted)] hover:bg-[var(--cx-hover)] hover:text-[var(--cx-fg)]"
             >
               <Mic className="h-4 w-4" strokeWidth={1.65} />
             </button>

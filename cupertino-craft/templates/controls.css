@@ -1,0 +1,155 @@
+/* Cupertino Craft v5.1 — Comprehensive Native & Niche Control Overrides
+ * Eliminates every "uncanny native browser chrome" visual leak:
+ *   1. Global thin arrow-less scrollbars & color-scheme alignment
+ *   2. Soft ::selection highlight & brand caret-color
+ *   3. Mobile tap-highlight removal & crisp :focus-visible ring
+ *   4. Chrome/Edge :-webkit-autofill dirty tint elimination
+ *   5. Native number spinners, search clear X, <details> marker & <dialog>::backdrop
+ *   6. Crafted .cx-input, .cx-checkbox, .cx-radio, .cx-switch, .cx-range primitives
+ *   (For dropdowns, NEVER use bare <select> [CX13] — build an accessible .cx-chrome-glass listbox.)
+ */
+
+:root,
+[data-cx-theme="light"] {
+  color-scheme: light;
+  --cx-selection-bg: rgba(0, 102, 204, 0.16);
+  --cx-scrollbar: rgba(60, 60, 67, 0.22);
+  --cx-scrollbar-hover: rgba(60, 60, 67, 0.42);
+}
+
+[data-cx-theme="dark"],
+[data-cx-theme="oled"] {
+  color-scheme: dark;
+  --cx-selection-bg: rgba(64, 156, 255, 0.28);
+  --cx-scrollbar: rgba(255, 255, 255, 0.18);
+  --cx-scrollbar-hover: rgba(255, 255, 255, 0.34);
+}
+
+html {
+  accent-color: var(--cx-accent);
+  scrollbar-width: thin;
+  scrollbar-color: var(--cx-scrollbar) transparent;
+}
+
+body {
+  caret-color: var(--cx-accent);
+  -webkit-tap-highlight-color: transparent;
+}
+
+::selection {
+  background-color: var(--cx-selection-bg);
+  color: var(--cx-fg);
+}
+
+::-webkit-scrollbar { width: 7px; height: 7px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb {
+  background-color: var(--cx-scrollbar);
+  border-radius: 9999px;
+  border: 1.5px solid transparent;
+  background-clip: content-box;
+}
+::-webkit-scrollbar-thumb:hover { background-color: var(--cx-scrollbar-hover); }
+::-webkit-scrollbar-button { display: none; width: 0; height: 0; }
+::-webkit-scrollbar-corner { background: transparent; }
+
+input:-webkit-autofill,
+input:-webkit-autofill:hover,
+input:-webkit-autofill:focus,
+textarea:-webkit-autofill {
+  -webkit-text-fill-color: var(--cx-fg);
+  box-shadow: inset 0 0 0 1000px var(--cx-surface);
+  transition: background-color 9999s ease-in-out 0s;
+}
+
+input[type="number"]::-webkit-inner-spin-button,
+input[type="number"]::-webkit-outer-spin-button,
+input[type="search"]::-webkit-search-cancel-button {
+  -webkit-appearance: none;
+  appearance: none;
+  margin: 0;
+}
+input[type="number"] { -moz-appearance: textfield; }
+
+summary::-webkit-details-marker { display: none; }
+dialog::backdrop { background-color: rgba(0, 0, 0, 0.36); }
+
+:where(button, a, input, textarea, [role="combobox"], [role="option"], [role="switch"]):focus-visible {
+  outline: 2px solid var(--cx-accent);
+  outline-offset: 2px;
+}
+
+.cx-input {
+  border-radius: 10px;
+  border: 1px solid var(--cx-border-strong);
+  background-color: var(--cx-surface);
+  color: var(--cx-fg);
+  padding: 0.45rem 0.75rem;
+}
+.cx-input:focus {
+  outline: none;
+  border-color: var(--cx-accent);
+  box-shadow: 0 0 0 3px var(--cx-accent-soft);
+}
+
+.cx-checkbox, .cx-radio {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 18px;
+  height: 18px;
+  border: 1.5px solid var(--cx-border-strong);
+  background-color: var(--cx-surface);
+  display: inline-grid;
+  place-content: center;
+  cursor: pointer;
+}
+.cx-checkbox { border-radius: 6px; }
+.cx-radio { border-radius: 9999px; }
+.cx-checkbox:checked, .cx-radio:checked {
+  background-color: var(--cx-action-bg);
+  border-color: var(--cx-action-bg);
+}
+
+.cx-switch {
+  appearance: none;
+  -webkit-appearance: none;
+  position: relative;
+  width: 38px;
+  height: 22px;
+  border-radius: 9999px;
+  border: 1px solid var(--cx-border-strong);
+  background-color: var(--cx-elevated);
+  cursor: pointer;
+}
+.cx-switch::after {
+  content: "";
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 16px;
+  height: 16px;
+  border-radius: 9999px;
+  background-color: var(--cx-surface);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.22);
+  transition: transform 220ms var(--cx-ease-spring-bounce);
+}
+.cx-switch:checked { background-color: var(--cx-action-bg); border-color: var(--cx-action-bg); }
+.cx-switch:checked::after { background-color: var(--cx-action-fg); transform: translateX(16px); }
+
+.cx-range {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 100%;
+  height: 5px;
+  border-radius: 9999px;
+  background: var(--cx-elevated);
+}
+.cx-range::-webkit-slider-thumb {
+  appearance: none;
+  width: 18px;
+  height: 18px;
+  border-radius: 9999px;
+  background: var(--cx-surface);
+  border: 1.5px solid var(--cx-border-strong);
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.18);
+}
